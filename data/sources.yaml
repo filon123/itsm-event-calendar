@@ -1,0 +1,115 @@
+# Quellen für den Crawler. Jede Quelle wird regelmässig abgerufen (robots.txt wird beachtet).
+#   type: html (Default) -> schema.org/JSON-LD Events, sonst KI-Extraktion (falls ANTHROPIC_API_KEY gesetzt)
+#   type: ics            -> iCalendar-Feed wird direkt gelesen
+#   focus: optionale Themen; Events ausserhalb dieser Themen werden verworfen
+# Zusätzlich prüft der Crawler automatisch alle URLs aus data/watchlist.yaml.
+
+# --- ITSM-Verbände & -Kongresse -------------------------------------------------
+- {name: itSMF Deutschland, url: "https://www.itsmf.de/veranstaltungen/", focus: [ITSM]}
+- {name: itSMF Schweiz, url: "https://events.itsmf.ch/", focus: [ITSM]}
+- {name: itSMF UK, url: "https://www.itsmf.co.uk/events/", focus: [ITSM]}
+- {name: SMFS, url: "https://www.smfs.ch/", focus: [ITSM]}
+- {name: AFSMI, url: "https://www.afsmi.de/veranstaltungen/", focus: [ITSM]}
+- {name: SERVIEW, url: "https://en.serview-summit.com/"}
+- {name: Service Space, url: "https://servicespace.acp-gruppe.com/en/"}
+- {name: SECTOR NORD ITSM-Summit, url: "https://www.itsm-summit.de/"}
+- {name: SITS London, url: "https://www.servicedeskshow.com/"}
+- {name: project-networks (AFSMI Strategiegipfel), url: "https://www.project-networks.com/en/events/"}
+
+# --- Hersteller-Events ------------------------------------------------------------
+- {name: ServiceNow Events, url: "https://www.servicenow.com/events.html", focus: [ITSM, AI]}
+- {name: Atlassian Events, url: "https://www.atlassian.com/company/events"}
+- {name: USU World, url: "https://www.usu.world/"}
+- {name: Serviceware Events, url: "https://serviceware-se.com/en/events"}
+- {name: ManageEngine Events, url: "https://www.manageengine.com/events/"}
+- {name: Matrix42 Events, url: "https://www.matrix42.com/en/resources/events"}
+- {name: OMNINET News/Events, url: "https://www.omnitracker.com/en/resources/news/"}
+- {name: KIX Messen, url: "https://kixdesk.com/en/about-us/trade-shows/"}
+- {name: TOPdesk Kalender, url: "https://www.topdesk.com/en/events/"}
+- {name: Freshworks Events, url: "https://www.freshworks.com/events/"}
+
+# --- Medien & Veranstalter (IT, KI, Digital) -------------------------------------
+- {name: Handelsblatt Live, url: "https://live.handelsblatt.com/"}
+- {name: Euroforum, url: "https://www.euroforum.de/"}
+- {name: it-schulungen.com Messen & Kongresse, url: "https://www.it-schulungen.com/seminare/events-messen-workshops/messen-konferenzen-und-kongresse/"}
+- {name: IT-Tage, url: "https://www.ittage.informatik-aktuell.de/"}
+- {name: Bitkom Termine, url: "https://www.bitkom.org/Termine"}
+- {name: Computerwoche Events, url: "https://www.computerwoche.de/p/events,17871"}
+- {name: Netzwoche Events (CH), url: "https://www.netzwoche.ch/events"}
+- {name: Confare (AT/CH), url: "https://www.confare.at/"}
+- {name: Zukunftskongress Staat & Verwaltung, url: "https://www.zukunftskongress.info/"}
+- {name: Smart Country Convention, url: "https://www.smart-country-convention.de/"}
+- {name: Tech Show Frankfurt, url: "https://www.techshowfrankfurt.de/"}
+- {name: European AI & Cloud Summit, url: "https://cloudsummit.eu/"}
+
+# --- Aggregatoren -------------------------------------------------------------------
+- {name: dev.events ITSM, url: "https://dev.events/EU/itsm"}
+- {name: dev.events AI DE, url: "https://dev.events/EU/DE/ai"}
+- {name: experte.de KI, url: "https://www.experte.de/events/ki"}
+- {name: experte.de Digitalisierung, url: "https://www.experte.de/events/digitalisierung"}
+- {name: experte.de IT-Security, url: "https://www.experte.de/events/it-security"}
+- {name: BusinessFactors, url: "https://www.businessfactors.de/events/"}
+
+# --- Ergänzt 08.11.2026: strukturierte Verzeichnisse mit DE/AT/CH-Fokus (JSON-LD) ---
+- {name: dev.events DE IT, url: "https://dev.events/EU/DE/it"}
+- {name: dev.events DE Cloud, url: "https://dev.events/EU/DE/cloud"}
+- {name: dev.events DE Security, url: "https://dev.events/EU/DE/security"}
+- {name: dev.events DE DevOps, url: "https://dev.events/EU/DE/devops"}
+- {name: dev.events DE Data, url: "https://dev.events/EU/DE/data"}
+- {name: dev.events AT IT, url: "https://dev.events/EU/AT/it"}
+- {name: dev.events CH IT, url: "https://dev.events/EU/CH/it"}
+- {name: Meetup ServiceNow DE, url: "https://www.meetup.com/find/?keywords=servicenow&location=de--Frankfurt", focus: [ITSM]}
+- {name: Meetup ITSM DE, url: "https://www.meetup.com/find/?keywords=itsm&location=de--Berlin", focus: [ITSM]}
+# --- Ergänzt 08.11.2026: HTML-Verzeichnisse (benötigen KI-Extraktion) ---
+- {name: messen.de IT-Lösungen S.1, url: "https://www.messen.de/de/1518/branche/it-loesungen"}
+- {name: messen.de IT-Lösungen S.2, url: "https://www.messen.de/de/1518/branche/it-loesungen?page=2"}
+- {name: messen.de IT-Lösungen S.3, url: "https://www.messen.de/de/1518/branche/it-loesungen?page=3"}
+- {name: experte.de Management, url: "https://www.experte.de/events/management"}
+- {name: experte.de Machine Learning, url: "https://www.experte.de/events/machine-learning"}
+- {name: experte.de Berlin, url: "https://www.experte.de/events/berlin"}
+- {name: experte.de München, url: "https://www.experte.de/events/muenchen"}
+- {name: experte.de Hamburg, url: "https://www.experte.de/events/hamburg"}
+- {name: experte.de Köln, url: "https://www.experte.de/events/koeln"}
+- {name: Behörden Spiegel Veranstaltungen, url: "https://www.behoerden-spiegel.de/veranstaltungen/"}
+- {name: ServiceNow AI Summits, url: "https://www.servicenow.com/events/ai-summits.html", focus: [ITSM, AI]}
+# Hinweis LinkedIn: Event-Seiten und Posts erfordern einen Login; automatisiertes Auslesen widerspricht den
+# LinkedIn-Nutzungsbedingungen. LinkedIn wird daher nur manuell/über die Websuche berücksichtigt.
+
+# --- Ergänzt 09.11.2026: Österreich ---
+- {name: ADV Events (AT), url: "https://www.adv.at/events/"}
+- {name: ADV Eventvorschau (AT), url: "https://www.adv.at/events/vorschau-2026-2027/"}
+- {name: OCG Veranstaltungen (AT), url: "https://www.ocg.at/de/veranstaltungen"}
+- {name: itSMF Austria, url: "https://www.itsmf.at/aktuell/", focus: [ITSM]}
+- {name: LSZ Events (AT), url: "https://lsz.at/"}
+- {name: Confare (AT/CH/DE), url: "https://confare.at/c/konferenzen/ciosummits-dach/"}
+- {name: dev.events AT, url: "https://dev.events/EU/AT"}
+# --- Ergänzt 09.11.2026: Schweiz ---
+- {name: SMFS (CH), url: "https://www.smfs.ch/", focus: [ITSM]}
+- {name: Netzwoche Events (CH), url: "https://www.netzwoche.ch/events"}
+- {name: IT Reseller Veranstaltungen (CH), url: "https://www.itreseller.ch/veranstaltungen"}
+- {name: Computerworld Events (CH), url: "https://www.computerworld.ch/events"}
+- {name: digitalswitzerland Events, url: "https://www.digitalswitzerland.com/events/"}
+- {name: Swiss Cyber Storm, url: "https://www.swisscyberstorm.com/"}
+- {name: dev.events CH, url: "https://dev.events/EU/CH"}
+
+# --- Ergänzt 09.11.2026: Favoriten des Nutzers ---
+- {name: SERVIEW IT-Messe-Kalender, url: "https://www.serview.de/events/it-messe-kalender"}
+- {name: project networks Strategy Summits, url: "https://www.project-networks.com/en/events/"}
+- {name: CIOmove, url: "https://www.ciomove.com/"}
+- {name: IBITECH Messen, url: "https://www.ibitech.com/de/Ueber-IBITECH/Messen"}
+- {name: AFSMI Startseite, url: "https://www.afsmi.de/", focus: [ITSM]}
+- {name: we.CONECT Events, url: "https://www.we-conect.com/events/"}
+- {name: TBM Council Events, url: "https://www.tbmcouncil.org/events/"}
+- {name: KIXCONF, url: "https://www.kixconf.com/", focus: [ITSM]}
+- {name: Servicenerds.Camp, url: "https://servicenerds.camp/", focus: [ITSM]}
+- {name: Handelsblatt Live, url: "https://live.handelsblatt.com/"}
+- {name: cio.de Events, url: "https://www.cio.de/p/events"}
+
+# --- Ergänzt 09.11.2026: dev.events Länderseiten inkl. Paginierung (?page=N) ---
+- {name: dev.events DE S.1, url: "https://dev.events/EU/DE?page=1"}
+- {name: dev.events DE S.2, url: "https://dev.events/EU/DE?page=2"}
+- {name: dev.events DE S.3, url: "https://dev.events/EU/DE?page=3"}
+- {name: dev.events DE S.4, url: "https://dev.events/EU/DE?page=4"}
+- {name: dev.events DE S.5, url: "https://dev.events/EU/DE?page=5"}
+- {name: dev.events AT S.2, url: "https://dev.events/EU/AT?page=2"}
+- {name: dev.events CH S.2, url: "https://dev.events/EU/CH?page=2"}

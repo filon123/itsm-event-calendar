@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>IT &amp; ITSM Event-Kalender</title>
+<meta name="description" content="IT-, ITSM-, KI-, Cloud- und Digital-Transformation-Veranstaltungen in DACH und Europa / IT, ITSM, AI, cloud and digital transformation events in DACH and Europe – curated by PAAN-Group Consulting.">
+<link rel="alternate" hreflang="de" href="?lang=de">
+<link rel="alternate" hreflang="en" href="?lang=en">
+<link rel="icon" href="assets/paan-group-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/fonts/maven-pro.css">
+<script src="vendor/fullcalendar/index.global.min.js"></script>
+<script src="vendor/fullcalendar/locale-de.global.min.js"></script>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="https://paan-group.com" target="_blank" rel="noopener noreferrer"><img src="assets/paan-group-logo.svg" alt="PAAN-Group Consulting" width="225" height="34"></a>
+      <h1 data-i18n="title"></h1>
+      <p data-i18n="subtitle"></p>
+    </div>
+    <div class="hright">
+      <div class="lang" role="group" aria-label="Sprache / Language">
+        <button type="button" data-lang="de" aria-pressed="true">DE</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="stamp" id="stamp"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="subscribe">
+    <a class="btn primary" id="gcal" target="_blank" rel="noopener noreferrer" data-i18n="subGoogle"></a>
+    <a class="btn" id="webcal" target="_blank" rel="noopener noreferrer" data-i18n="subOther"></a>
+    <a class="btn" href="events.ics" download data-i18n="dlAll"></a>
+    <a class="btn" href="events-itsm.ics" download data-i18n="dlItsm"></a>
+    <a class="btn" href="events-dach.ics" download data-i18n="dlDach"></a>
+    <a class="btn" href="events.xlsx" download data-i18n="dlXlsx"></a>
+  </div>
+
+  <div class="filters">
+    <label><span data-i18n="fSearch"></span><input id="q" type="search" autocomplete="off"></label>
+    <label><span data-i18n="fTime"></span><select id="time"></select></label>
+    <label><span data-i18n="fRel"></span><select id="rel"></select></label>
+    <label><span data-i18n="fReg"></span><select id="reg"></select></label>
+    <label><span data-i18n="fCat"></span><select id="cat"></select></label>
+    <label><span data-i18n="fFmt"></span><select id="fmt"></select></label>
+    <label><span data-i18n="fStatus"></span><select id="st"></select></label>
+  </div>
+  <div class="bar">
+    <div class="count" id="count" aria-live="polite"></div>
+    <button class="btn" id="reset" type="button" data-i18n="reset"></button>
+  </div>
+  <div class="legend legend-top">
+    <span><i class="dot dot-core"></i><span data-i18n="lgCore"></span></span>
+    <span><i class="dot dot-related"></i><span data-i18n="lgRel"></span></span>
+    <span><i class="dot dot-peripheral"></i><span data-i18n="lgPer"></span></span>
+    <span><i class="dot dot-tbc"></i><span data-i18n="lgTbc"></span></span>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-list" aria-selected="true" data-i18n="tabList"></button>
+    <button type="button" role="tab" id="tab-cal" aria-selected="false" data-i18n="tabCal"></button>
+  </div>
+  <div id="listview"></div>
+  <div id="calview" hidden><div id="calendar"></div></div>
+
+  <section class="watch">
+    <h2 data-i18n="watchTitle"></h2>
+    <p data-i18n="watchText"></p>
+    <div class="tablewrap"><table><thead><tr><th data-i18n="thEvent"></th><th data-i18n="thExpected"></th><th data-i18n="thLoc"></th></tr></thead><tbody id="watch"></tbody></table></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <div class="dlg-head"><h2 id="d-title"></h2></div>
+  <div class="dlg-body">
+    <dl>
+      <dt data-i18n="dDate"></dt><dd id="d-date"></dd>
+      <dt data-i18n="dLoc"></dt><dd id="d-loc"></dd>
+      <dt data-i18n="dWeb"></dt><dd><a id="d-url" target="_blank" rel="noopener noreferrer"></a></dd>
+    </dl>
+    <div id="d-tags"></div>
+    <p id="d-desc"></p>
+    <p id="d-note" class="note"></p>
+  </div>
+  <div class="dlg-foot">
+    <a class="btn" id="d-add" target="_blank" rel="noopener noreferrer" data-i18n="dAdd"></a>
+    <button class="btn primary" id="d-close" type="button" data-i18n="dClose"></button>
+  </div>
+</dialog>
+
+<footer id="footer"></footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

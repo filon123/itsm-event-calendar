@@ -1,0 +1,285 @@
+# Events mit erwarteter Ausgabe, aber OHNE belastbares Datum (Stand 09.11.2026).
+# Werden NICHT in den Kalender geschrieben. Sobald ein Datum feststeht -> nach events.yaml übernehmen.
+- title: itSMF Deutschland – Jahresveranstaltung / Fachforen 2027
+  expected: offen
+  location: DE
+  url: https://www.itsmf.de/
+  categories:
+  - ITSM
+- title: itSMF Schweiz Events 2027
+  expected: offen
+  location: CH
+  url: https://events.itsmf.ch/
+  categories:
+  - ITSM
+- title: Service Desk & Service Management World 2027 (Euroforum/Handelsblatt)
+  expected: offen
+  location: DE
+  url: https://live.handelsblatt.com/
+  categories:
+  - ITSM
+- title: SECTOR NORD ITSM-Summit 2027
+  expected: Sep 2027 (vorauss.)
+  location: DE
+  url: https://www.itsm-summit.de/
+  categories:
+  - ITSM
+- title: AFSMI Strategiegipfel / Branchentreffen 2027
+  expected: offen
+  location: DE
+  url: https://www.afsmi.de/
+  categories:
+  - ITSM
+- title: ITSM27 (itSMF UK)
+  expected: Nov 2027 (vorauss.)
+  location: UK
+  url: https://www.itsmf.co.uk/
+  categories:
+  - ITSM
+- title: ServiceNow World Forum DACH 2027
+  expected: Herbst 2027 (vorauss.)
+  location: Frankfurt/München, DE
+  url: https://www.servicenow.com/events/world-forum.html
+  categories:
+  - ITSM
+  - AI
+- title: ManageEngine UserConf DACH 2027
+  expected: offen
+  location: DE/CH
+  url: https://www.manageengine.com/events/
+  categories:
+  - ITSM
+- title: Handelsblatt Summit Zukunft IT 2027
+  expected: Sep 2027 (vorauss.)
+  location: DE
+  url: https://live.handelsblatt.com/
+  categories:
+  - Digital Transformation
+  - AI
+- title: Handelsblatt KI Summit 2027
+  expected: Nov 2027 (vorauss.)
+  location: München, DE
+  url: https://live.handelsblatt.com/
+  categories:
+  - AI
+- title: European AI & Cloud Summit 2027
+  expected: Mai 2027 (vorauss.)
+  location: DE
+  url: https://cloudsummit.eu/
+  categories:
+  - AI
+  - Cloud
+- title: Zukunftskongress Staat & Verwaltung 2027
+  expected: Juni 2027 (vorauss.)
+  location: Berlin, DE
+  url: https://www.zukunftskongress.info/
+  categories:
+  - Digital Transformation
+- title: GITEX Europe 2027
+  expected: offen
+  location: Berlin, DE
+  url: https://www.gitex-europe.com/
+  categories:
+  - AI
+  - Digital Transformation
+- title: Digital X 2027
+  expected: Sep 2027 (vorauss.)
+  location: Köln, DE
+  url: https://www.digital-x.eu/
+  categories:
+  - Digital Transformation
+- title: Swiss IT Forums 2027
+  expected: offen
+  location: CH
+  url: https://www.swiss-it-forums.tech/en/
+  categories:
+  - Digital Transformation
+- title: Web Summit 2027
+  expected: Nov 2027 (vorauss.)
+  location: Lissabon, PT
+  url: https://websummit.com/
+  categories:
+  - Digital Transformation
+- title: IT-Tage 2027
+  expected: Dez 2027 (vorauss.)
+  location: Frankfurt am Main, DE
+  url: https://www.ittage.informatik-aktuell.de/
+  categories:
+  - Digital Transformation
+- title: PITS 2027 – Public-IT-Security (Behörden Spiegel)
+  expected: offen
+  location: Berlin, DE
+  url: https://www.behoerden-spiegel.de/veranstaltungen/
+  categories:
+  - Security
+- title: BSI Deutscher IT-Sicherheitskongress 2027
+  expected: Mai 2027 (vorauss.)
+  location: DE
+  url: https://www.bsi.bund.de/
+  categories:
+  - Security
+- title: KI2027 – 50. German Conference on Artificial Intelligence
+  expected: offen
+  location: DE
+  url: https://fb-ki.gi.de/en/event/50-german-conference-on-artificial-intelligence
+  categories:
+  - AI
+- title: Gartner IT Symposium/Xpo 2027
+  expected: Nov 2027 (vorauss.)
+  location: Barcelona, ES
+  url: https://www.gartner.com/en/conferences/emea/symposium-spain
+  categories:
+  - Digital Transformation
+- title: Digital-Gipfel der Bundesregierung 2027
+  expected: offen
+  location: DE
+  url: https://www.bitkom.org/Termine
+  categories:
+  - Digital Transformation
+- title: Agentic AI DACH 2027
+  expected: offen
+  location: DACH
+  url: https://www.aidataanalytics.network/events-generative-ai-dach
+  categories:
+  - AI
+- title: CIO des Jahres 2027
+  expected: Okt 2027 (vorauss.)
+  location: München, DE
+  url: https://www.cio-des-jahres.de/
+  categories:
+  - Digital Transformation
+- title: ADV CyberShield Summit 2027
+  expected: Feb/März 2027
+  location: Wien, AT
+  url: https://www.adv.at/events/vorschau-2026-2027/
+  categories:
+  - Security
+- title: E-Crime & Cybersecurity Austria 2027
+  expected: April 2027 (vorauss.)
+  location: Wien, AT
+  url: https://www.luminik.io/events/e-crime-cybersecurity-austria-vienna/
+  categories:
+  - Security
+- title: ServiceNow User Group Austria (SNUG AT) 2027
+  expected: offen
+  location: AT
+  url: https://www.servicenow.com/community/austria-snug/gh-p/snug-at-austria-
+  categories:
+  - ITSM
+- title: ServiceNow User Group Schweiz (SNUG CH) 2027
+  expected: offen
+  location: CH
+  url: https://www.servicenow.com/community/switzerland-snug/gh-p/snug-ch-switzerland-
+  categories:
+  - ITSM
+- title: topsoft 2027 (Business-Software-Messe)
+  expected: offen
+  location: Zürich, CH
+  url: https://www.topsoft.ch/
+  categories:
+  - Digital Transformation
+- title: Confare CIOSUMMIT Frankfurt 2027
+  expected: offen
+  location: Frankfurt, DE
+  url: https://confare.at/c/konferenzen/ciosummits-dach/
+  categories:
+  - Digital Transformation
+- title: ContainerDays Hamburg 2027
+  expected: Sep 2027 (vorauss.)
+  location: Hamburg, DE
+  url: https://www.containerdays.io/
+  categories:
+  - Cloud
+- title: Nullcon Berlin 2027
+  expected: Nov 2027 (vorauss.)
+  location: Berlin, DE
+  url: https://nullcon.net/
+  categories:
+  - Security
+- title: FabCon Europe 2027
+  expected: offen
+  location: Europa
+  url: https://www.sharepointeurope.com/european-microsoft-fabric-community-conference/
+  categories:
+  - AI
+  - Cloud
+- title: Tech Days 2027 (Bayern Innovativ)
+  expected: Juli 2027 (vorauss.)
+  location: München, DE
+  url: https://www.bayern-innovativ.de/
+  categories:
+  - Security
+  - AI
+- title: Ivanti LIVE! Europe 2027
+  expected: Juni 2027 (vorauss.)
+  location: UK / NL
+  url: https://www.ivanti.com/company/events
+  categories:
+  - ITSM
+- title: BMC Exchange / BMC Helix Event DACH 2027
+  expected: offen
+  location: DACH
+  url: https://www.bmc.com/events/
+  categories:
+  - ITSM
+- title: SolarWinds Day / World Tour DACH 2027
+  expected: offen
+  location: DACH
+  url: https://www.solarwinds.com/events/
+  categories:
+  - Cloud
+- title: Freshworks Refresh Europe 2027
+  expected: offen
+  location: Europa
+  url: https://www.freshworks.com/events/
+  categories:
+  - ITSM
+- title: Jira Day 2027 (Deviniti)
+  expected: offen
+  location: Kraków, PL
+  url: https://deviniti.com/blog/events/
+  categories:
+  - ITSM
+- title: Employee Engagement Summit Europe 2027
+  expected: Juni 2027 (vorauss.)
+  location: Berlin, DE
+  url: https://www.we-conect.com/
+  categories:
+  - Digital Transformation
+- title: SAMS DACH 2027 (Software Asset Management)
+  expected: März 2027 (vorauss.)
+  location: Berlin, DE
+  url: https://www.clocate.com/software-asset-management-strategies-sams/19386/
+  categories:
+  - ITSM
+- title: IT Service Management Reloaded 2027 (we.CONECT)
+  expected: Juni 2027 (vorauss.)
+  location: Berlin, DE
+  url: https://www.we-conect.com/events/it-service-management-reloaded-2026/
+  categories:
+  - ITSM
+- title: Servicenerds.Camp 2027
+  expected: März 2027 (vorauss.)
+  location: DE
+  url: https://servicenerds.camp/
+  categories:
+  - ITSM
+- title: AI Infrastructure Summit Europe 2027 (we.CONECT)
+  expected: offen
+  location: DE
+  url: https://www.we-conect.com/events/ai-infrastructure-summit-europe-2027/
+  categories:
+  - AI
+  - Cloud
+- title: TBM Conference / TBM Council Europe 2027
+  expected: offen
+  location: INT/Europa
+  url: https://www.tbmcouncil.org/events/
+  categories:
+  - Digital Transformation
+- title: Data Expo 2027
+  expected: Sep 2027 (vorauss.)
+  location: Utrecht, NL
+  url: https://www.dataexpo.nl/
+  categories:
+  - AI

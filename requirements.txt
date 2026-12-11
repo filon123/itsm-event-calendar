@@ -1,0 +1,7 @@
+# Exakt gepinnte Versionen (Supply-Chain-Schutz). Updates bewusst per PR einspielen.
+PyYAML==6.0.3
+icalendar==7.3.0
+httpx==0.28.1
+anthropic==2.5.0
+pydantic==2.13.5
+openpyxl==3.1.5
