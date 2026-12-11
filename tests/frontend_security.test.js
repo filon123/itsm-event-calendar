@@ -59,21 +59,31 @@ async function scenario(browser, url, label, sandboxed) {
   await page.goto(url, { waitUntil: "networkidle" }); await page.waitForTimeout(600);
   const f = page.frame({ url: /cal\/index/ });
   await f.evaluate(() => { window.__csp = []; document.addEventListener("securitypolicyviolation", e => window.__csp.push(e.violatedDirective + " " + e.blockedURI)); });
+  ok(await f.isVisible("#calview") && !(await f.isVisible("#listview")), `${label}: calendar is the default view`);
+  await f.click("#tab-list");
   await f.selectOption("#time", "all"); await f.selectOption("#rel", "core,related,peripheral");
 
-  ok(await f.locator("#listview .ev").count() === 6, `${label}: page loads data and renders all 6 payload events`);
-  ok(!(await f.evaluate(() => !!document.querySelector("#listview img,#listview svg,#listview script,#watch img"))), `${label}: no HTML from data is rendered as markup`);
-
-  // dialogs of every event: link must never be non-http(s)
-  const n = await f.locator("#listview .ev").count();
-  for (let i = 0; i < n; i++) {
-    await f.locator("#listview .ev").nth(i).click(); await page.waitForTimeout(80);
-    const href = await f.getAttribute("#d-url", "href");
-    ok(href === null || /^https?:\/\//.test(href), `${label}: dialog link ${i} is safe (${href})`);
-    const add = await f.getAttribute("#d-add", "href");
-    ok(add.startsWith("https://calendar.google.com/"), `${label}: Google-Calendar link ${i} stays on google.com`);
-    await f.click("#d-close");
+  // the list shows 5 events per page: walk through every page and open the dialog of every event
+  let n = 0, markup = false, maxRows = 0;
+  for (let p = 0; p < 10; p++) {
+    const rows = f.locator("#listview .ev"), k = await rows.count();
+    maxRows = Math.max(maxRows, k);
+    markup = markup || await f.evaluate(() => !!document.querySelector("#listview img,#listview svg,#listview script,#watch img"));
+    for (let i = 0; i < k; i++, n++) {
+      await rows.nth(i).click(); await page.waitForTimeout(80);
+      const href = await f.getAttribute("#d-url", "href");   // link must never be non-http(s)
+      ok(href === null || /^https?:\/\//.test(href), `${label}: dialog link ${n} is safe (${href})`);
+      const add = await f.getAttribute("#d-add", "href");
+      ok(add.startsWith("https://calendar.google.com/"), `${label}: Google-Calendar link ${n} stays on google.com`);
+      await f.click("#d-close");
+    }
+    const next = f.locator('#listview .pager button[data-key="next"]');
+    if (!(await next.count()) || await next.isDisabled()) break;
+    await next.click(); await page.waitForTimeout(100);
   }
+  ok(n === 6, `${label}: page loads data and renders all 6 payload events`);
+  ok(maxRows === 5, `${label}: list shows at most 5 events per page`);
+  ok(!markup, `${label}: no HTML from data is rendered as markup`);
   const hrefs = await f.evaluate(() => [...document.querySelectorAll("a[href]")].map(a => a.getAttribute("href")));
   ok(hrefs.every(h => /^(https?:|webcal:|events|events-|#)/.test(h)), `${label}: all ${hrefs.length} links use safe schemes`);
   ok(await f.evaluate(() => [...document.querySelectorAll('a[target="_blank"]')].every(a => /noopener/.test(a.rel))), `${label}: target=_blank links carry rel=noopener`);

@@ -31,7 +31,7 @@ Pro Quelle läuft die Extraktion in drei Stufen:
 2. **schema.org/JSON-LD-Events** werden strukturiert aus dem HTML gelesen.
 3. **KI-Extraktion** mit dem Claude API und strukturierter Ausgabe: nur wenn Stufe 1 und 2 nichts liefern und das Secret `ANTHROPIC_API_KEY` gesetzt ist. Events aus dieser Stufe werden als `tentative` markiert, bis Sie sie freigeben. Serverseitige Refusal-Fallbacks sind aktiviert (`fallbacks: "default"`).
 
-**Website:** Zweisprachig (DE/EN, Umschalter oben rechts oder `?lang=en`), Listen- und Kalenderansicht, Filter nach Zeitraum, Relevanz, Region (inkl. „Nur Deutschland“), Thema, Format und Status.
+**Website:** Zweisprachig (DE/EN, Umschalter oben rechts oder `?lang=en`), Kalenderansicht (Standard) und Listenansicht mit 5 Veranstaltungen pro Seite, Filter nach Zeitraum, Relevanz, Region (inkl. „Nur Deutschland“), Thema, Format und Status.
 
 **LinkedIn:** Event-Seiten und Posts erfordern einen Login, und automatisiertes Auslesen widerspricht den Nutzungsbedingungen. LinkedIn fließt daher nur über die Websuche und manuelle Ergänzungen ein.
 

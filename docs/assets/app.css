@@ -73,6 +73,13 @@ main{max-width:1160px;margin:0 auto;padding:20px 16px}
 .tag.tbc{background:var(--cream);color:#7a5d00}
 .tag.fmt{background:#fff;border:1px solid var(--border);color:var(--muted)}
 .empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:8px}
+/* List pagination */
+.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin:16px 0 4px}
+.pager .btn{min-width:36px;justify-content:center;padding:6px 9px}
+.pager .btn:disabled{opacity:.4;cursor:default;border-color:var(--border);background:#fff}
+.pager .current{background:var(--navy);border-color:var(--navy);color:#fff;cursor:default}
+.pager .current:hover{background:var(--navy);border-color:var(--navy)}
+.pager .gap{color:var(--muted);padding:0 3px}
 /* Dialog */
 dialog{border:none;border-radius:10px;padding:0;max-width:560px;width:calc(100% - 32px);background:#fff;color:var(--text);box-shadow:0 18px 50px rgba(10,54,88,.25)}
 dialog::backdrop{background:rgba(10,54,88,.35)}

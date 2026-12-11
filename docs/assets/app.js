@@ -28,6 +28,7 @@
       count:(n,t)=>`${n} von ${t} Veranstaltungen`, reset:"Filter zurücksetzen",
       lgCore:"ITSM/ESM (Kern)", lgRel:"KI, Cloud, Security, Digital", lgPer:"Randthema", lgTbc:"Termin vorläufig",
       tabList:"Liste", tabCal:"Kalender", empty:"Keine Veranstaltungen für diese Filter.",
+      pages:"Seiten", prev:"Vorherige Seite", next:"Nächste Seite", page:(n,m)=>`Seite ${n} von ${m}`,
       watchTitle:"Beobachtungsliste – noch ohne bestätigten Termin",
       watchText:"Diese Veranstaltungen werden erwartet, haben aber noch kein belastbares Datum. Der Crawler prüft sie bei jedem Lauf.",
       thEvent:"Veranstaltung", thExpected:"Erwartet", thLoc:"Ort",
@@ -50,6 +51,7 @@
       count:(n,t)=>`${n} of ${t} events`, reset:"Reset filters",
       lgCore:"ITSM/ESM (core)", lgRel:"AI, cloud, security, digital", lgPer:"Peripheral topic", lgTbc:"Date tentative",
       tabList:"List", tabCal:"Calendar", empty:"No events match these filters.",
+      pages:"Pages", prev:"Previous page", next:"Next page", page:(n,m)=>`Page ${n} of ${m}`,
       watchTitle:"Watchlist – no confirmed date yet",
       watchText:"These events are expected but do not have a reliable date yet. The crawler checks them on every run.",
       thEvent:"Event", thExpected:"Expected", thLoc:"Location",
@@ -120,7 +122,11 @@
   const addDay = d => { const x = new Date(d+"T00:00:00Z"); x.setUTCDate(x.getUTCDate()+1); return iso(x); };
   const fmtDate = d => new Date(d+"T00:00:00").toLocaleDateString(t("locale"), {day:"2-digit",month:"2-digit",year:"numeric"});
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  let all = [], watch = [], generated = null, cal = null, view = store.get("view") || "list";
+  // The calendar is the default view. Only a tab the visitor clicked is remembered, under a new key: older versions
+  // saved "list" on every visit, which would otherwise hide the new default from returning visitors.
+  let all = [], watch = [], generated = null, cal = null, view = store.get("viewChoice") === "list" ? "list" : "cal";
+  const PER_PAGE = 5;   // list view: events per page
+  let page = 1;
 
   const FILTERS = ["q","time","rel","reg","cat","fmt","st"];
   const DEFAULTS = {q:"", time:"upcoming", rel:"core,related", reg:"", cat:"", fmt:"", st:""};
@@ -172,8 +178,10 @@
   function renderList(list){
     const box = $("listview"); box.replaceChildren();
     if (!list.length){ const d = document.createElement("div"); d.className = "empty"; d.textContent = t("empty"); box.appendChild(d); return; }
+    const pages = Math.ceil(list.length / PER_PAGE);
+    page = Math.min(Math.max(1, page), pages);
     let cur = "";
-    list.forEach(e => {
+    list.slice((page - 1) * PER_PAGE, page * PER_PAGE).forEach(e => {
       const m = e.start.slice(0,7);
       if (m !== cur){
         cur = m;
@@ -196,6 +204,42 @@
       row.addEventListener("keydown", ev => { if (ev.key==="Enter" || ev.key===" ") { ev.preventDefault(); openDlg(e, row); } });
       box.appendChild(row);
     });
+    if (pages > 1) box.appendChild(pager(pages));
+  }
+  // page bar: ‹ 1 … 4 5 6 … 24 ›
+  function pager(pages){
+    const nav = document.createElement("nav"); nav.className = "pager"; nav.setAttribute("aria-label", t("pages"));
+    const button = (text, target, key, label) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = text;
+      b.dataset.key = key; b.setAttribute("aria-label", label); b.title = label;
+      if (target < 1 || target > pages) b.disabled = true; else b.addEventListener("click", () => goPage(target, key));
+      return b;
+    };
+    nav.appendChild(button("‹", page - 1, "prev", t("prev")));
+    let last = 0;
+    [...new Set([1, page - 1, page, page + 1, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b).forEach(n => {
+      if (n - last > 1) { const g = document.createElement("span"); g.className = "gap"; g.textContent = "…"; nav.appendChild(g); }
+      last = n;
+      if (n === page) {
+        const c = document.createElement("span"); c.className = "btn current"; c.textContent = String(n);
+        c.setAttribute("aria-current", "page"); c.setAttribute("aria-label", t("page")(n, pages)); c.tabIndex = -1;
+        nav.appendChild(c);
+      } else nav.appendChild(button(String(n), n, "n" + n, t("page")(n, pages)));
+    });
+    nav.appendChild(button("›", page + 1, "next", t("next")));
+    return nav;
+  }
+  function goPage(n, key){
+    page = n;
+    renderList(filtered());
+    // keep keyboard focus in the page bar; preventScroll stops the focus from scrolling the (host) page
+    const bar = $("listview").querySelector(".pager");
+    const again = bar && ([...bar.querySelectorAll("button")].find(b => b.dataset.key === key && !b.disabled) || bar.querySelector(".current"));
+    if (again) again.focus({preventScroll: true});
+    // show the new page from its first event: standalone scroll, inside an iframe ask the host page (see README)
+    const r = $("listview").getBoundingClientRect();
+    if (FRAMED) toHost({type: "reveal", top: Math.round(r.top), bottom: Math.round(r.bottom)});
+    else if (r.top < 0) $("listview").scrollIntoView({block: "start"});
   }
   function toFc(e){
     const color = css("--"+e.relevance);
@@ -239,8 +283,8 @@
       tr.append(td1, td2, td3); tb.appendChild(tr);
     });
   }
-  function setView(v){
-    view = v; store.set("view", v);
+  function setView(v, chosen){
+    view = v; if (chosen) store.set("viewChoice", v);
     $("tab-list").setAttribute("aria-selected", String(v==="list"));
     $("tab-cal").setAttribute("aria-selected", String(v==="cal"));
     $("listview").hidden = v!=="list"; $("calview").hidden = v!=="cal";
@@ -263,19 +307,19 @@
   // events: 'input' for text, 'change' + 'input' for selects (Safari fires only 'change')
   FILTERS.forEach(id => ["input","change"].forEach(evt => $(id).addEventListener(evt, () => {
     if (id !== "q") store.set("f_"+id, $(id).value);
-    refresh();
+    page = 1; refresh();
   })));
   $("reset").addEventListener("click", () => {
     FILTERS.forEach(id => { $(id).value = DEFAULTS[id]; if (id !== "q") store.set("f_"+id, DEFAULTS[id]); });
-    refresh();
+    page = 1; refresh();
   });
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
     lang = b.dataset.lang; store.set("lang", lang);
     const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
     applyLang();
   }));
-  $("tab-list").addEventListener("click", () => setView("list"));
-  $("tab-cal").addEventListener("click", () => setView("cal"));
+  $("tab-list").addEventListener("click", () => setView("list", true));
+  $("tab-cal").addEventListener("click", () => setView("cal", true));
   $("d-close").addEventListener("click", () => $("dlg").close());
 
   const feed = new URL("events.ics", location.href);
