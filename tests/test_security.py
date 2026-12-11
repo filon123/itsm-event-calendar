@@ -156,6 +156,11 @@ def test_csp_is_strict():
     for directive in ("default-src 'none'", "script-src 'self'", "base-uri 'none'", "form-action 'none'",
                       "connect-src 'self'"):
         assert directive in csp
+    # besides 'self' only the project's own GitHub Pages path (Safari/WebKit: 'self' matches nothing for fetch()
+    # in a sandboxed iframe, so the site is named explicitly); no wildcards, no other hosts
+    connect = re.search(r"connect-src ([^;]*)", csp).group(1).split()
+    assert connect[0] == "'self'" and len(connect) == 2, connect
+    assert re.fullmatch(r"https://[a-z0-9-]+\.github\.io/[A-Za-z0-9._-]+/", connect[1]), connect
     # data: only for FullCalendar's built-in icon font (calendar arrows); never fonts from other hosts
     font_src = re.search(r"font-src ([^;]*)", csp)
     assert font_src and font_src.group(1).split() == ["'self'", "data:"]

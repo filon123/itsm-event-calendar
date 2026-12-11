@@ -17,6 +17,9 @@ jobs:
   crawl:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      pr_branch: ${{ steps.cpr.outputs.pull-request-branch }}
+      pr_operation: ${{ steps.cpr.outputs.pull-request-operation }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
@@ -36,6 +39,7 @@ jobs:
       - name: Security tests
         run: pip install pytest==8.3.5 && python -m pytest -q tests
       - name: Open pull request for review
+        id: cpr
         uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e  # v7.0.8
         with:
           branch: crawler/update
@@ -48,3 +52,22 @@ jobs:
             docs/
             EVENTS.md
           delete-branch: true
+
+  # A pull request opened with the workflow's own token does not start other workflows (GitHub's rule against
+  # recursive runs), so "Security tests" would never run on it. A manual dispatch is the exception: start the
+  # tests on the PR branch here, and their result shows on the pull request. Separate job, so the crawl job
+  # (which processes untrusted web content) does not get permission to start workflows.
+  test-pr:
+    needs: crawl
+    if: needs.crawl.outputs.pr_operation == 'created' || needs.crawl.outputs.pr_operation == 'updated'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Start security tests on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ needs.crawl.outputs.pr_branch }}
+        run: gh workflow run security.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"

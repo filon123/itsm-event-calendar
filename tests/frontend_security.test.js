@@ -1,10 +1,10 @@
 // Browser security tests for the embeddable calendar page.
-// Run: node tests/frontend_security.test.js   (requires: playwright + chromium, python3)
+// Run: node tests/frontend_security.test.js   (requires: playwright + chromium + webkit, python3)
 //
 // Builds an attack copy of docs/ with malicious events.json / watchlist.json, embeds it in host pages
 // (plain and sandboxed iframe) and verifies that no attacker-controlled code runs.
 "use strict";
-const { chromium } = require("playwright");
+const { chromium, webkit } = require("playwright");
 const { spawn, execFileSync } = require("child_process");
 const fs = require("fs"), os = require("os"), path = require("path");
 
@@ -13,9 +13,14 @@ const SANDBOX = "allow-scripts allow-popups allow-popups-to-escape-sandbox allow
 let failures = 0;
 const ok = (cond, msg) => { console.log(`${cond ? "PASS" : "FAIL"}  ${msg}`); if (!cond) failures++; };
 
-function buildAttackSite() {
+function buildAttackSite(origin) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cal-sec-"));
   fs.cpSync(path.join(ROOT, "docs"), path.join(dir, "cal"), { recursive: true });
+  // the CSP names the deployed site explicitly (Safari/WebKit needs it in a sandboxed iframe): point it at the test server
+  const idx = path.join(dir, "cal/index.html"), html = fs.readFileSync(idx, "utf8");
+  const live = html.match(/connect-src 'self' (https:\/\/[^\s;"]+)/);
+  if (!live) throw new Error("connect-src source for the deployed site not found in docs/index.html");
+  fs.writeFileSync(idx, html.replace(live[1], `${origin}/cal/`));
   // malicious data exactly as an attacker would want it to appear (bypassing the build validation,
   // i.e. we test the frontend as the last line of defence)
   const py = `
@@ -118,13 +123,18 @@ async function scenario(browser, url, label, sandboxed) {
 }
 
 (async () => {
-  const dir = buildAttackSite(); const port = 8800 + Math.floor(Math.random() * 100);
+  const port = 8800 + Math.floor(Math.random() * 100), dir = buildAttackSite(`http://127.0.0.1:${port}`);
   const srv = startServer(dir, port); await new Promise(r => setTimeout(r, 800));
-  const browser = await chromium.launch();
   try {
-    await scenario(browser, `http://127.0.0.1:${port}/host.html`, "iframe", false);
-    await scenario(browser, `http://127.0.0.1:${port}/host-sandbox.html`, "sandboxed iframe", true);
-  } finally { await browser.close(); srv.kill(); fs.rmSync(dir, { recursive: true, force: true }); }
+    // WebKit = Safari's engine (iPhone): it treats the sandboxed iframe differently from Chromium
+    for (const [name, type] of [["Chromium", chromium], ["WebKit", webkit]]) {
+      const browser = await type.launch();
+      try {
+        await scenario(browser, `http://127.0.0.1:${port}/host.html`, `${name} iframe`, false);
+        await scenario(browser, `http://127.0.0.1:${port}/host-sandbox.html`, `${name} sandboxed iframe`, true);
+      } finally { await browser.close(); }
+    }
+  } finally { srv.kill(); fs.rmSync(dir, { recursive: true, force: true }); }
   console.log(failures ? `\n${failures} FAILED` : "\nALL FRONTEND SECURITY TESTS PASSED");
   process.exit(failures ? 1 : 0);
 })();

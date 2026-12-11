@@ -84,6 +84,7 @@ Den folgenden Block vollständig in die Zielseite einfügen, z. B. in WordPress/
 ```
 
 - `?lang=de` / `?lang=en` legt die Startsprache fest (bei WPML/Polylang je Übersetzung ein eigenes Widget).
+- Die Content-Security-Policy in `docs/index.html` nennt die eigene Adresse (`connect-src … https://filon123.github.io/itsm-event-calendar/`). Zieht das Repository um, muss sie mitgeändert werden, sonst lädt Safari im iFrame keine Veranstaltungen („0 von 0“).
 - `&embed=1` blendet Logo, Titel und Untertitel des Kalenders aus, weil die Zielseite ihr eigenes Branding hat. Sprachumschalter, Stand und Haftungshinweis bleiben sichtbar.
 - Das Skript passt die Höhe des iFrames an den Inhalt an (keine doppelte Scrollleiste) und scrollt den Detail-Dialog eines Events ins Bild. Fixierte Leisten (Sticky-Header, WordPress-Adminleiste, Cookie-Banner) erkennt es selbst, der Dialog landet nicht darunter. Der Kalender sendet dafür nur Layout-Zahlen per `postMessage`. Ohne das Skript bleibt das iFrame bei der festen Höhe und funktioniert trotzdem.
 - Caching-/Optimierungs-Plugins (z. B. „JavaScript verzögern“, Lazy Load für iFrames): Falls der Kalender leer bleibt oder die Höhe nicht mitwächst, dieses iFrame und das Inline-Skript dort ausnehmen. Sendet die Website eine eigene Content-Security-Policy, muss `frame-src` die Domain `https://filon123.github.io` erlauben.

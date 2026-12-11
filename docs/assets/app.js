@@ -125,8 +125,8 @@
   // The calendar is the default view. Only a tab the visitor clicked is remembered, under a new key: older versions
   // saved "list" on every visit, which would otherwise hide the new default from returning visitors.
   let all = [], watch = [], generated = null, cal = null, view = store.get("viewChoice") === "list" ? "list" : "cal";
-  const PER_PAGE = 5;   // list view: events per page
-  let page = 1;
+  const PER_PAGE = 5;   // rows per page in the event list and the watchlist
+  let page = 1, wpage = 1;
 
   const FILTERS = ["q","time","rel","reg","cat","fmt","st"];
   const DEFAULTS = {q:"", time:"upcoming", rel:"core,related", reg:"", cat:"", fmt:"", st:""};
@@ -204,42 +204,47 @@
       row.addEventListener("keydown", ev => { if (ev.key==="Enter" || ev.key===" ") { ev.preventDefault(); openDlg(e, row); } });
       box.appendChild(row);
     });
-    if (pages > 1) box.appendChild(pager(pages));
+    if (pages > 1) box.appendChild(pager(pages, page, goPage));
   }
-  // page bar: ‹ 1 … 4 5 6 … 24 ›
-  function pager(pages){
+  // page bar: ‹ 1 … 4 5 6 … 24 ›  (event list and watchlist; go(target, key) switches the page)
+  function pager(pages, cur, go){
     const nav = document.createElement("nav"); nav.className = "pager"; nav.setAttribute("aria-label", t("pages"));
     const button = (text, target, key, label) => {
       const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = text;
       b.dataset.key = key; b.setAttribute("aria-label", label); b.title = label;
-      if (target < 1 || target > pages) b.disabled = true; else b.addEventListener("click", () => goPage(target, key));
+      if (target < 1 || target > pages) b.disabled = true; else b.addEventListener("click", () => go(target, key));
       return b;
     };
-    nav.appendChild(button("‹", page - 1, "prev", t("prev")));
+    nav.appendChild(button("‹", cur - 1, "prev", t("prev")));
     let last = 0;
-    [...new Set([1, page - 1, page, page + 1, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b).forEach(n => {
+    [...new Set([1, cur - 1, cur, cur + 1, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b).forEach(n => {
       if (n - last > 1) { const g = document.createElement("span"); g.className = "gap"; g.textContent = "…"; nav.appendChild(g); }
       last = n;
-      if (n === page) {
+      if (n === cur) {
         const c = document.createElement("span"); c.className = "btn current"; c.textContent = String(n);
         c.setAttribute("aria-current", "page"); c.setAttribute("aria-label", t("page")(n, pages)); c.tabIndex = -1;
         nav.appendChild(c);
       } else nav.appendChild(button(String(n), n, "n" + n, t("page")(n, pages)));
     });
-    nav.appendChild(button("›", page + 1, "next", t("next")));
+    nav.appendChild(button("›", cur + 1, "next", t("next")));
     return nav;
   }
-  function goPage(n, key){
-    page = n;
-    renderList(filtered());
-    // keep keyboard focus in the page bar; preventScroll stops the focus from scrolling the (host) page
-    const bar = $("listview").querySelector(".pager");
+  // after a page change: keep keyboard focus in the page bar (preventScroll: focusing must not scroll the host
+  // page) and show the section from its start: standalone by scrolling, inside an iframe by asking the host page
+  function afterPageChange(section, bar, key){
     const again = bar && ([...bar.querySelectorAll("button")].find(b => b.dataset.key === key && !b.disabled) || bar.querySelector(".current"));
     if (again) again.focus({preventScroll: true});
-    // show the new page from its first event: standalone scroll, inside an iframe ask the host page (see README)
-    const r = $("listview").getBoundingClientRect();
+    const r = section.getBoundingClientRect();
     if (FRAMED) toHost({type: "reveal", top: Math.round(r.top), bottom: Math.round(r.bottom)});
-    else if (r.top < 0) $("listview").scrollIntoView({block: "start"});
+    else if (r.top < 0) section.scrollIntoView({block: "start"});
+  }
+  function goPage(n, key){
+    page = n; renderList(filtered());
+    afterPageChange($("listview"), $("listview").querySelector(".pager"), key);
+  }
+  function goWatch(n, key){
+    wpage = n; renderWatch();
+    afterPageChange(document.querySelector("section.watch"), $("watch-pager").querySelector(".pager"), key);
   }
   function toFc(e){
     const color = css("--"+e.relevance);
@@ -275,13 +280,16 @@
   }
   function renderWatch(){
     const tb = $("watch"); tb.replaceChildren();
-    watch.forEach(x => {
+    const pages = Math.max(1, Math.ceil(watch.length / PER_PAGE));
+    wpage = Math.min(Math.max(1, wpage), pages);
+    watch.slice((wpage - 1) * PER_PAGE, wpage * PER_PAGE).forEach(x => {
       const tr = document.createElement("tr");
       const td1 = document.createElement("td"); td1.appendChild(safeUrl(x.url) ? extLink(x.url, x.title) : document.createTextNode(x.title || ""));
       const td2 = document.createElement("td"); td2.textContent = (lang==="en" && x.expected_en) ? x.expected_en : x.expected;
       const td3 = document.createElement("td"); td3.textContent = x.location;
       tr.append(td1, td2, td3); tb.appendChild(tr);
     });
+    $("watch-pager").replaceChildren(...(pages > 1 ? [pager(pages, wpage, goWatch)] : []));
   }
   function setView(v, chosen){
     view = v; if (chosen) store.set("viewChoice", v);
