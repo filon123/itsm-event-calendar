@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T10:59:23+00:00",
+ "generated": "2026-12-14T20:58:49+00:00",
  "events": [
   {
    "id": "cloud-tech-tallinn-2026-2026",
@@ -4435,6 +4435,27 @@
    "description_de": "Community-Cybersecurity-Konferenz (Eintritt frei)."
   },
   {
+   "id": "lunch-learn-ai-in-focus-fix-the-foundations-2027",
+   "uid": "lunch-learn-ai-in-focus-fix-the-foundations-2027@itsm-calendar.paan-group.com",
+   "title": "Lunch & Learn – AI in Focus: Fix the Foundations",
+   "start": "2027-02-25",
+   "end": "2027-02-25",
+   "location": "Online Delivery",
+   "country": null,
+   "region": "Online",
+   "url": "https://www.itsmf.co.uk/event/online-ai-in-focus-lunch-and-learn-feb27/",
+   "categories": [
+    "ITSM",
+    "AI"
+   ],
+   "relevance": "core",
+   "status": "confirmed",
+   "format": "training",
+   "note": "",
+   "description_en": "AI depends on good foundations. We’ll explore the data quality, CMDB, Service Maps and observability needed to make AI work effectively in ITSM, including common challenges and practical approaches to improving service data.\\n",
+   "description_de": ""
+  },
+  {
    "id": "hamburg-python-pizza-2027",
    "uid": "hamburg-python-pizza-2027@itsm-calendar.paan-group.com",
    "title": "Hamburg Python Pizza",
@@ -5369,6 +5390,27 @@
    "note": "",
    "description_en": "German cybersecurity conference on cyber risk and governance.",
    "description_de": "Deutsche Cybersecurity-Konferenz zu Cyber-Risiken und Governance."
+  },
+  {
+   "id": "gisec-italy-2027",
+   "uid": "gisec-italy-2027@itsm-calendar.paan-group.com",
+   "title": "GISEC Italy",
+   "start": "2027-04-21",
+   "end": "2027-04-22",
+   "location": "",
+   "country": null,
+   "region": "Online",
+   "url": "https://www.gitexitaly.com/gisec-italy",
+   "categories": [
+    "AI",
+    "Security"
+   ],
+   "relevance": "related",
+   "status": "confirmed",
+   "format": "conference",
+   "note": "",
+   "description_en": "Cybersecurity platform of GITEX AI MEDITERRANEAN ITALY.",
+   "description_de": ""
   },
   {
    "id": "gitex-ai-mediterranean-italy-rome-2027-2027",
@@ -7257,6 +7299,26 @@
    "note": "",
    "description_en": "Next ISACA Europe conference (announced at the 2026 edition; single source).",
    "description_de": "Nächste ISACA-Europe-Konferenz (auf der Ausgabe 2026 angekündigt; nur eine Quelle)."
+  },
+  {
+   "id": "techsummit-2027-in-berlin-2027",
+   "uid": "techsummit-2027-in-berlin-2027@itsm-calendar.paan-group.com",
+   "title": "TechSummit 2027 in Berlin",
+   "start": "2027-10-27",
+   "end": "2027-10-27",
+   "location": "Berlin",
+   "country": null,
+   "region": "Online",
+   "url": "https://dev.events/conferences/tech-summit-2027-in-berlin-hiv0jb-x",
+   "categories": [
+    "Digital Transformation"
+   ],
+   "relevance": "related",
+   "status": "confirmed",
+   "format": "conference",
+   "note": "",
+   "description_en": "Tech conference in Berlin, Germany",
+   "description_de": ""
   },
   {
    "id": "smfs-2027",

@@ -294,6 +294,7 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 | 24.02.2027 | [Future CISO Connections Düsseldorf](https://lsz.at/konferenz/ciso-duesseldorf) | Am Hülserhof 57, 40472 Düsseldorf-Stadtbezirk 6, DE | verwandt |
 | 24.02.–25.02.2027 | [GenAI Zürich 2027](https://www.genaizurich.ch/) | Zürich (Volkshaus), CH | verwandt |
 | 25.02.2027 | [BSides Tirol 2027](https://www.bsides.tirol/) | Innsbruck, AT | verwandt |
+| 25.02.2027 | [Lunch & Learn – AI in Focus: Fix the Foundations](https://www.itsmf.co.uk/event/online-ai-in-focus-lunch-and-learn-feb27/) | Online Delivery | ITSM |
 | 27.02.2027 | [Hamburg Python Pizza](https://dev.events/conferences/hamburg-python-pizza-obwqd-hi) | Hamburg | verwandt |
 
 ### März 2027
@@ -350,6 +351,7 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 | 20.04.–21.04.2027 | [KI-X Compliance & Governance 2027](https://compliance.ki-x.berlin/) | Berlin (Quadriga Campus), DE | verwandt |
 | 21.04.–23.04.2027 | [ColorCloud Hamburg 2027](https://dev.events/conferences/color-cloud-hamburg-2027-dy3f3iu5) | Hamburg, DE | verwandt |
 | 21.04.–22.04.2027 | [Cybersecurity Summit Hamburg 2027](https://startupcity.hamburg/) | Hamburg, DE | verwandt |
+| 21.04.–22.04.2027 | [GISEC Italy](https://www.gitexitaly.com/gisec-italy) |  | verwandt |
 | 21.04.–22.04.2027 | [GITEX AI MEDITERRANEAN ITALY/ROME 2027](https://dev.events/conferences/gitex-ai-mediterranean-italy-rome-2027-rcgivosk) | Rome | ITSM |
 | 26.04.–29.04.2027 | [transport logistic 2027](https://transportlogistic.de/) | München (Messe), DE | Rand |
 | 27.04.–28.04.2027 | [CBA – Congress on Business Applications 2027](https://www.messen.de/de/1518/branche/it-loesungen) | Aachen, DE | verwandt |
@@ -473,6 +475,7 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 | 25.10.–26.10.2027 | [CV Summit 2027](https://www.cvsummit.ch/event-info/) | Zürich (Kongresshaus), CH | verwandt |
 | 26.10.2027 | [Swiss Cyber Storm 2027](https://www.swisscyberstorm.com/) | Bern (Kursaal), CH | verwandt |
 | 27.10.–29.10.2027 | [ISACA Europe Conference 2027 (TBC)](https://www.escudodigital.com/en/cybersecurity/isaca-european-conference-2026-part-ii-governing-ai-and-assessing-cybersecurity-effectiveness.html) | Barcelona, ES | verwandt |
+| 27.10.2027 | [TechSummit 2027 in Berlin](https://dev.events/conferences/tech-summit-2027-in-berlin-hiv0jb-x) | Berlin | verwandt |
 | 28.10.2027 | [Service Management Forum Schweiz (SMFS) 2027](https://www.smfs.ch/) | Zürich, CH | ITSM |
 
 ### November 2027
