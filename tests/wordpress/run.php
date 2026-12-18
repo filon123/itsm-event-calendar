@@ -54,9 +54,9 @@ $titles = function ( $html ) { preg_match_all( '/class="pgc-ne-event"[^>]*>(.*?)
 $de_month = array( 'Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez' );
 $de_date = function ( $ymd ) use ( $de_month ) { return substr( $ymd, 8, 2 ) . ' ' . $de_month[ (int) substr( $ymd, 5, 2 ) - 1 ] . ' ' . substr( $ymd, 0, 4 ); };
 
-// 1. default tile (German): the next 3 events that start today or later
+// 1. default tile (German): the next 2 events that start today or later
 $html = do_shortcode( '[pgc_next_event]' );
-check( array( 'Heute startet', 'ITSM Online Forum (TBC)', 'Böse Konferenz' ) === $titles( $html ), 'next 3 events in date order, tentative marked (TBC): ' . implode( ' / ', $titles( $html ) ) );
+check( array( 'Heute startet', 'ITSM Online Forum (TBC)' ) === $titles( $html ), 'next 2 events in date order, tentative marked (TBC): ' . implode( ' / ', $titles( $html ) ) );
 check( false === strpos( $html, 'Laufende Konferenz' ) && false === strpos( $html, 'Vergangene Messe' ), 'events that already started or ended are left out' );
 check( false !== strpos( $html, '<time class="pgc-ne-date" datetime="' . $d( 0 ) . '">' . $de_date( $d( 0 ) ) . '</time>' ), 'German date in the date column (' . $de_date( $d( 0 ) ) . ')' );
 check( false !== strpos( $html, '<h3 class="pgc-ne-heading">IT &amp; ITSM Veranstaltungen</h3>' ), 'German heading' );
@@ -122,14 +122,14 @@ check( '' === do_shortcode( '[pgc_next_event]' ), 'unusable JSON and no copy yet
 pgc_ne_forget(); $GLOBALS['pgc_test_body'] = wp_json_encode( array( 'events' => array( $events[0], $events[1] ) ) );
 check( '' === do_shortcode( '[pgc_next_event]' ), 'only past and already running events: renders nothing' );
 pgc_ne_forget(); $GLOBALS['pgc_test_body'] = wp_json_encode( array( 'events' => array( $ev( 'Neue Daten', $d( 2 ), $d( 2 ) ) ) ) );
-check( array( 'Neue Daten' ) === $titles( do_shortcode( '[pgc_next_event]' ) ), 'after the cache expires, new data is shown (fewer than 3 events: shows what there is)' );
+check( array( 'Neue Daten' ) === $titles( do_shortcode( '[pgc_next_event]' ) ), 'after the cache expires, new data is shown (only one event: one row)' );
 
 // 6. real download from GitHub Pages
 pgc_ne_forget(); unset( $GLOBALS['pgc_test_http'] );
 $t0 = microtime( true ); $live = do_shortcode( '[pgc_next_event]' ); $ms = round( ( microtime( true ) - $t0 ) * 1000 );
 preg_match_all( '/<time[^>]*>(.*?)<\/time>/', $live, $dates );
 $rows = array_map( function ( $date, $title ) { return "$date $title"; }, $dates[1], $titles( $live ) );
-check( 3 === count( $rows ), 'real download from GitHub Pages (' . $ms . ' ms): ' . implode( ' | ', $rows ) );
+check( 2 === count( $rows ), 'real download from GitHub Pages (' . $ms . ' ms): ' . implode( ' | ', $rows ) );
 echo 'INFO  real data: ' . count( pgc_ne_events() ) . " events not yet ended, cached\n";
 
 // 7. deactivation cleans up (re-activate for the page test afterwards)

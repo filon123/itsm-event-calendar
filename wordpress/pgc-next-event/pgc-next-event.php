@@ -3,7 +3,7 @@
  * Plugin Name:       PGC Nächste Veranstaltungen
  * Plugin URI:        https://github.com/filon123/itsm-event-calendar
  * Description:       Shortcode [pgc_next_event]: kompakte Kachel mit den nächsten Veranstaltungen aus dem IT- und ITSM-Veranstaltungskalender, z. B. für eine Seitenleiste.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            PAAN-Group Consulting
@@ -15,7 +15,7 @@
  * write to WordPress: no settings page, no AJAX/REST endpoint, no stored user input.
  *
  * Usage (Elementor: "Shortcode" widget):
- *   [pgc_next_event]                     the next 3 events of any kind
+ *   [pgc_next_event]                     the next 2 events of any kind
  *   count="5"                            number of events (1–10)
  *   relevance="core"                     only ITSM/ESM events  (core, related, peripheral; comma-separated)
  *   region="DACH"                        only one region       (DACH, Europe, Online, International; comma-separated)
@@ -151,7 +151,7 @@ function pgc_ne_list( $value ) {
 function pgc_ne_shortcode( $atts ) {
 	$atts = shortcode_atts(
 		array(
-			'count'     => 3,
+			'count'     => 2,
 			'relevance' => '',
 			'region'    => '',
 			'heading'   => '',
@@ -195,7 +195,7 @@ function pgc_ne_shortcode( $atts ) {
 	$html .= '<h3 class="pgc-ne-heading">' . esc_html( $heading ) . '</h3>';
 	$html .= '<a class="pgc-ne-all" href="' . $calendar . '">' . esc_html( $t['all'] )
 		. '<span class="screen-reader-text">' . esc_html( $t['all_sr'] ) . '</span>'
-		. '<svg aria-hidden="true" viewBox="0 0 10 16" width="7" height="11"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
+		. '<svg aria-hidden="true" viewBox="0 0 10 16" width="10" height="16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
 	$html .= '</div><ul class="pgc-ne-list">';
 	foreach ( $picked as $event ) {
 		$title = esc_html( $event['title'] . ( $event['tentative'] ? ' (TBC)' : '' ) );
@@ -224,12 +224,12 @@ function pgc_ne_style() {
 	return '<style id="pgc-next-event-css">'
 		. '.pgc-ne{border:1px solid #D9D9D9;border-radius:20px;background:#fff;padding:20px 22px 22px}'
 		. '.pgc-ne .pgc-ne-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}'
-		. '.pgc-ne h3.pgc-ne-heading{margin:0;padding:0;font-family:' . $font . ';font-size:1.125rem;font-weight:700;line-height:1.2;color:' . $navy . '}'
-		. '.pgc-ne a.pgc-ne-all{flex:none;display:inline-flex;align-items:center;gap:6px;font-family:' . $font . ';font-size:.875rem;font-weight:700;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:' . $navy . '}'
+		. '.pgc-ne h3.pgc-ne-heading{margin:0;padding:0;font-family:' . $font . ';font-size:16px;font-weight:600;line-height:1.2;color:' . $navy . '}'
+		. '.pgc-ne a.pgc-ne-all{flex:none;display:inline-flex;align-items:center;gap:5px;font-family:' . $font . ';font-size:1rem;font-weight:700;line-height:1.375;text-transform:uppercase;text-decoration:none;color:' . $navy . '}'
 		. '.pgc-ne ul.pgc-ne-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}'
 		. '.pgc-ne ul.pgc-ne-list li{display:grid;grid-template-columns:6rem 1fr;column-gap:12px;align-items:baseline;margin:0;padding:0;list-style:none}'
 		. '.pgc-ne .pgc-ne-date{font-family:' . $font . ';font-size:.875rem;font-weight:400;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;font-variant-numeric:tabular-nums;color:#0A3658B0}'
-		. '.pgc-ne .pgc-ne-event{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:' . $font . ';font-size:1rem;font-weight:700;line-height:1.3;text-decoration:none;color:' . $navy . '}'
+		. '.pgc-ne .pgc-ne-event{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:' . $font . ';font-size:16px;font-weight:700;line-height:1.3;text-decoration:none;color:' . $navy . '}'
 		. '.pgc-ne a.pgc-ne-all:hover,.pgc-ne a.pgc-ne-all:focus-visible,.pgc-ne a.pgc-ne-event:hover,.pgc-ne a.pgc-ne-event:focus-visible{color:var(--e-global-color-accent, #1AB7EA)}'
 		. '.pgc-ne .screen-reader-text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}'
 		. '</style>';

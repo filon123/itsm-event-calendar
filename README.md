@@ -95,9 +95,9 @@ Sicherheitstests: `python -m pytest -q tests` und `node tests/frontend_security.
 
 ## Nächste Veranstaltung auf anderen Seiten (WordPress-Plugin)
 
-Das Plugin [`wordpress/pgc-next-event.zip`](wordpress/pgc-next-event.zip) stellt den Shortcode `[pgc_next_event]` bereit. Er zeigt eine kompakte Kachel im Rahmen der Beitragskarten, z. B. in der Seitenleiste der Seite „Dienstleistungen“: Überschrift „IT & ITSM Veranstaltungen“ mit Link „Alle >“ zum Kalender, darunter die nächsten 3 Veranstaltungen, je eine Zeile mit Datum („06 JAN 2027“) und Titel (Link zur Website der Veranstaltung, neuer Tab; lange Titel höchstens zweizeilig). Es erscheinen Veranstaltungen, die heute oder später beginnen.
+Das Plugin [`wordpress/pgc-next-event.zip`](wordpress/pgc-next-event.zip) stellt den Shortcode `[pgc_next_event]` bereit. Er zeigt eine kompakte Kachel im Rahmen der Beitragskarten, z. B. in der Seitenleiste der Seite „Dienstleistungen“: Überschrift „IT & ITSM Veranstaltungen“ mit Link „Alle >“ zum Kalender, darunter die nächsten 2 Veranstaltungen, je eine Zeile mit Datum („06 JAN 2027“) und Titel (Link zur Website der Veranstaltung, neuer Tab; lange Titel höchstens zweizeilig). Es erscheinen Veranstaltungen, die heute oder später beginnen.
 
-**So funktioniert es:** Der WordPress-Server lädt `events.json` von GitHub Pages, merkt sich die kommenden Veranstaltungen 6 Stunden lang und gibt die nächsten als fertiges HTML aus. Besucher stellen dabei keine Verbindung zu GitHub her (anders als beim iFrame, daher kein Einwilligungsthema), die Kachel ist sofort sichtbar und für Suchmaschinen lesbar. Ist GitHub nicht erreichbar, zeigt das Plugin die zuletzt geladenen Daten. Passt keine Veranstaltung, erscheint nichts; gibt es weniger als 3, zeigt die Kachel entsprechend weniger Zeilen. Das Plugin hat keine Einstellungsseite und keine Schnittstellen, über die jemand etwas in WordPress ändern könnte.
+**So funktioniert es:** Der WordPress-Server lädt `events.json` von GitHub Pages, merkt sich die kommenden Veranstaltungen 6 Stunden lang und gibt die nächsten als fertiges HTML aus. Besucher stellen dabei keine Verbindung zu GitHub her (anders als beim iFrame, daher kein Einwilligungsthema), die Kachel ist sofort sichtbar und für Suchmaschinen lesbar. Ist GitHub nicht erreichbar, zeigt das Plugin die zuletzt geladenen Daten. Passt keine Veranstaltung, erscheint nichts; gibt es nur eine, zeigt die Kachel nur eine Zeile. Das Plugin hat keine Einstellungsseite und keine Schnittstellen, über die jemand etwas in WordPress ändern könnte.
 
 **Installation:**
 
@@ -108,7 +108,7 @@ Das Plugin [`wordpress/pgc-next-event.zip`](wordpress/pgc-next-event.zip) stellt
 
 | Option | Wirkung |
 |---|---|
-| `count="5"` | Anzahl der Veranstaltungen (1–10, Standard 3) |
+| `count="3"` | Anzahl der Veranstaltungen (1–10, Standard 2) |
 | `relevance="core"` | Nur ITSM/ESM-Veranstaltungen (`core`, `related`, `peripheral`; mehrere mit Komma) |
 | `region="DACH"` | Nur eine Region (`DACH`, `Europe`, `Online`, `International`; mehrere mit Komma) |
 | `heading="Nächste Termine"` | Andere Überschrift |
