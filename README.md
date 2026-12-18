@@ -93,6 +93,31 @@ Den folgenden Block vollständig in die Zielseite einfügen, z. B. in WordPress/
 Details, Bedrohungsmodell, Testergebnisse und verbleibende Empfehlungen: siehe [`SECURITY.md`](SECURITY.md).
 Sicherheitstests: `python -m pytest -q tests` und `node tests/frontend_security.test.js`.
 
+## Nächste Veranstaltung auf anderen Seiten (WordPress-Plugin)
+
+Das Plugin [`wordpress/pgc-next-event.zip`](wordpress/pgc-next-event.zip) stellt den Shortcode `[pgc_next_event]` bereit. Er zeigt eine kompakte Kachel im Rahmen der Beitragskarten, z. B. in der Seitenleiste der Seite „Dienstleistungen“: Überschrift „IT & ITSM Veranstaltungen“ mit Link „Alle >“ zum Kalender, darunter die nächsten 3 Veranstaltungen, je eine Zeile mit Datum („06 JAN 2027“) und Titel (Link zur Website der Veranstaltung, neuer Tab; lange Titel höchstens zweizeilig). Es erscheinen Veranstaltungen, die heute oder später beginnen.
+
+**So funktioniert es:** Der WordPress-Server lädt `events.json` von GitHub Pages, merkt sich die kommenden Veranstaltungen 6 Stunden lang und gibt die nächsten als fertiges HTML aus. Besucher stellen dabei keine Verbindung zu GitHub her (anders als beim iFrame, daher kein Einwilligungsthema), die Kachel ist sofort sichtbar und für Suchmaschinen lesbar. Ist GitHub nicht erreichbar, zeigt das Plugin die zuletzt geladenen Daten. Passt keine Veranstaltung, erscheint nichts; gibt es weniger als 3, zeigt die Kachel entsprechend weniger Zeilen. Das Plugin hat keine Einstellungsseite und keine Schnittstellen, über die jemand etwas in WordPress ändern könnte.
+
+**Installation:**
+
+1. `wordpress/pgc-next-event.zip` herunterladen (auf GitHub die Datei öffnen → „Download raw file“).
+2. WordPress: **Plugins → Neues Plugin hinzufügen → Plugin hochladen** → Zip auswählen → **Jetzt installieren** → **Aktivieren**.
+3. Elementor: Seite „Dienstleistungen“ bearbeiten → das Widget **Shortcode** in den rechten, mitlaufenden Container der Seitenleiste ziehen (z. B. über das Loop-Grid) → `[pgc_next_event]` eintragen → **Aktualisieren**. Auf der englischen Seite (`/en/services/`) genauso; Überschrift („IT & ITSM Events“), Monatsnamen und Kalender-Link richten sich nach Polylang.
+4. Die Seitenleiste ist auf Tablet und Smartphone ausgeblendet. Soll die Kachel dort ebenfalls erscheinen, ein zweites Shortcode-Widget im mobilen Teil der Seite platzieren.
+
+| Option | Wirkung |
+|---|---|
+| `count="5"` | Anzahl der Veranstaltungen (1–10, Standard 3) |
+| `relevance="core"` | Nur ITSM/ESM-Veranstaltungen (`core`, `related`, `peripheral`; mehrere mit Komma) |
+| `region="DACH"` | Nur eine Region (`DACH`, `Europe`, `Online`, `International`; mehrere mit Komma) |
+| `heading="Nächste Termine"` | Andere Überschrift |
+| `link="/…/"` | Anderes Ziel für „Alle“ (Standard: Kalenderseite der jeweiligen Sprache) |
+
+Gestaltung: Farben und Schrift kommen aus den globalen Elementor-Einstellungen; Feinheiten lassen sich per CSS über die Klassen `.pgc-ne`, `.pgc-ne-heading`, `.pgc-ne-all`, `.pgc-ne-date` und `.pgc-ne-event` anpassen.
+
+Änderungen am Plugin: danach `python scripts/package_plugin.py` ausführen (ein Test prüft, dass das Zip aktuell ist) und das neue Zip genauso hochladen; WordPress bietet an, die installierte Version zu ersetzen. Die Laufzeittests in einem echten WordPress beschreibt `tests/wordpress/run.php`. Zieht das Repository um, muss `PGC_NE_SOURCE` im Plugin zusammen mit der Content-Security-Policy geändert werden (ebenfalls per Test geprüft).
+
 ## Einrichtung (einmalig)
 
 1. **Branch mergen:** Den Branch `claude/event-calendar-web-crawler-eajf14` nach `main` mergen.

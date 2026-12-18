@@ -65,6 +65,14 @@ Die Angriffe wurden mit präparierten Daten gegen den **ungepatchten** Stand aus
 - Mit `?lang=en` startet die Seite auf Englisch; `&embed=1` blendet das eigene Branding (Logo, Titel) aus.
 - Automatische Höhe und Dialog-Position: das Skript aus dem README („Einbettung als iFrame“) auf der Zielseite einfügen. Der Kalender sendet per `postMessage` nur Layout-Zahlen (Höhe, Dialog-Position), keine Inhalte. Der Listener prüft das absendende Fenster (`e.source`), weil `e.origin` in der Sandbox `"null"` ist, und übernimmt nur plausible Zahlenwerte.
 
+### WordPress-Plugin „Nächste Veranstaltung“ (`wordpress/pgc-next-event`)
+
+- Der **Server** lädt die Daten (`wp_safe_remote_get`: nur öffentliche Adressen, 8 s Timeout, höchstens 4 MB), nicht der Browser der Besucher. Keine IP-Weitergabe an GitHub, kein Drittanbieter-Request auf der Seite.
+- Eingangsdaten werden wie fremde Daten behandelt: Textfelder per `sanitize_text_field`, Datumswerte streng geprüft, Links nur `http(s)` (`esc_url_raw`), ungültige Einträge verworfen.
+- Ausgabe ausschließlich über `esc_html`, `esc_attr` und `esc_url`; das Attribut `link` erlaubt nur `http(s)` oder relative Pfade, sonst gilt der Standard; `heading` wird von HTML befreit, `count` auf 1–10 begrenzt.
+- Keine Einstellungsseite, kein AJAX- oder REST-Endpunkt, keine Speicherung von Besucher- oder Redakteurseingaben. `Update URI: false` verhindert, dass ein gleichnamiges Plugin aus dem WordPress-Verzeichnis es „aktualisiert“.
+- Zwischenspeicher (Transient, 6 h) und letzte gültige Kopie (Option, nicht autoload) werden beim Deaktivieren und Deinstallieren gelöscht.
+
 ## 5. Tests
 
 | Test | Inhalt | Ausführen |
@@ -72,6 +80,8 @@ Die Angriffe wurden mit präparierten Daten gegen den **ungepatchten** Stand aus
 | `tests/test_security.py` (39 Tests) | URL-, Text-, ID- und Enum-Validierung, Build schlägt bei unsicheren Daten fehl, ICS- und Excel-Injection, bösartiges JSON-LD, CSP-Strenge, kein Inline-Code, keine externen Ressourcen, keine gefährlichen DOM-Sinks, generierte Daten sauber | `pip install -r requirements-dev.txt && python -m pytest -q tests` |
 | `tests/test_crawler.py` (20 Tests) | Robustheit gegen fehlerhafte Drittseiten (unmögliche Daten, Objekt-Werte in JSON-LD, defekte iCal-Feeds, nicht-lateinische Titel); eine fehlerhafte Quelle bricht den Lauf nicht ab; KI-Funde bestätigen nie automatisch einen Termin | `python -m pytest -q tests` |
 | `tests/frontend_security.test.js` (2 Szenarien in Chromium und WebKit/Safari, je ca. 27 Prüfungen) | Echter Browser mit bösartigen Daten in einem normalen und einem sandboxed iFrame: keine Ausführung, sichere Links, CSP blockiert injizierte Handler, Isolation von der Host-Seite, keine Drittanbieter-Requests, Kalender und Sprachwechsel funktionieren unter CSP | `node tests/frontend_security.test.js` (benötigt `playwright` mit Chromium und WebKit sowie `python3`) |
+| `tests/test_build.py`, `tests/test_wordpress_plugin.py` | Reproduzierbarer Build (gleiche Daten, byte-gleiche Dateien); Plugin: Zip aktuell, Datenquelle passt zur CSP, sichere Voreinstellungen, kein Ereignisfeld ohne Escaping in der Ausgabe | `python -m pytest -q tests` |
+| `tests/wordpress/run.php` (40 Prüfungen) | Plugin in einem echten WordPress (PHP 7.4, 8.3, 8.5): Auswahl, Anzahl und Filter, Datumsformate DE/EN, bösartige Daten und Attribute, Cache, Ausfall von GitHub, echter Abruf, Aufräumen beim Deaktivieren | siehe Kopf der Datei (WordPress Playground) |
 | Workflow `security.yml` | Führt beide Test-Suiten bei jedem Push nach `main` und bei jedem Pull Request aus. Build und Crawl führen zusätzlich die pytest-Suite aus. | automatisch |
 
 **Validierung der Tests:** Gegen den ungepatchten Stand schlagen die Tests fehl: Der Browser-Test meldet 10 Fehler, die pytest-Suite startet nicht, weil die Sicherheitsfunktionen fehlen. Gegen den gepatchten Stand bestehen alle Tests.
