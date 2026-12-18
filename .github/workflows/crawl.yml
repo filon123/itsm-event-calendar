@@ -38,8 +38,22 @@ jobs:
         run: python build.py
       - name: Security tests
         run: pip install pytest==8.3.5 && python -m pytest -q tests
+      - name: Check for changed event data
+        id: changes
+        run: |
+          # The crawl report changes on every run; everything else only when event data changed (builds are
+          # reproducible). A pull request is only worth opening for changed event data.
+          if [ -z "$(git status --porcelain -- . ':(exclude)data/crawl_report.md')" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "**Keine geänderten Veranstaltungsdaten – kein Pull Request.**" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo >> "$GITHUB_STEP_SUMMARY"
+          cat data/crawl_report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Open pull request for review
         id: cpr
+        if: steps.changes.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e  # v7.0.8
         with:
           branch: crawler/update

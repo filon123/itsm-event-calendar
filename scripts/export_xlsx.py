@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import datetime as dt
+import re
+import zipfile
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -123,4 +125,23 @@ def write_xlsx(events: list[dict], watch: list[dict], path, stamp: dt.datetime) 
 
     wb.move_sheet("Übersicht", offset=-2)
     wb.active = 1
+    # same content -> same file: openpyxl stamps the document properties and every zip entry with "now"
+    when = stamp.astimezone(dt.timezone.utc).replace(tzinfo=None) if stamp.tzinfo else stamp
+    wb.properties.created = when
     wb.save(path)
+    _fix_times(path, when)
+
+
+def _fix_times(path, when: dt.datetime) -> None:
+    """Rewrite the .xlsx (a zip archive) with the build time as "modified" date and on every entry."""
+    with zipfile.ZipFile(path) as z:
+        entries = [(info, z.read(info.filename)) for info in z.infolist()]
+    iso = when.strftime("%Y-%m-%dT%H:%M:%SZ").encode()
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for info, data in entries:
+            if info.filename == "docProps/core.xml":   # openpyxl sets "modified" to now while saving
+                data = re.sub(rb"(<dcterms:modified\b[^>]*>)[^<]*(</dcterms:modified>)", rb"\g<1>" + iso + rb"\g<2>", data)
+            fixed = zipfile.ZipInfo(info.filename, date_time=when.timetuple()[:6])
+            fixed.compress_type = zipfile.ZIP_DEFLATED
+            fixed.external_attr = info.external_attr
+            z.writestr(fixed, data)

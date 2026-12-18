@@ -100,19 +100,24 @@ def write_markdown(events: list[dict]) -> None:
     (DATA.parent / "EVENTS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def build_time(payload: list[dict], watch: list[dict]) -> dt.datetime:
+    """Build time, shown as "Stand" and written into every output. If the published data (events and watchlist)
+    is the same as in the last build, keep that build's time: a rebuild without changes then leaves every file
+    byte-for-byte identical, so the weekly crawler has nothing to propose (no pull request that only moves
+    timestamps). "Stand" therefore means: data last changed."""
+    try:
+        old = json.loads((DOCS / "events.json").read_text(encoding="utf-8"))
+        old_watch = json.loads((DOCS / "watchlist.json").read_text(encoding="utf-8"))
+        if old["events"] == json.loads(json.dumps(payload)) and old_watch == json.loads(json.dumps(watch)):
+            return dt.datetime.fromisoformat(old["generated"])
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+
+
 def main() -> None:
     events = validate(load_events())
-    stamp = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     DOCS.mkdir(exist_ok=True)
-
-    feeds = {
-        "events.ics": ("PGC – IT/ITSM/AI Events", events),
-        "events-itsm.ics": ("PGC – ITSM/ESM Events", [e for e in events if e["relevance"] == "core"]),
-        "events-dach.ics": ("PGC – IT-Events DACH", [e for e in events if e["region"] == "DACH"]),
-    }
-    for fname, (name, evs) in feeds.items():
-        (DOCS / fname).write_text(to_ics(evs, name, stamp), encoding="utf-8", newline="")
-        print(f"{fname}: {len(evs)} Events")
 
     payload = []
     for e in events:
@@ -124,14 +129,25 @@ def main() -> None:
             "status": e["status"], "format": e["format"], "note": e.get("note", ""),
             "description_en": e.get("description_en", ""), "description_de": e.get("description_de", ""),
         })
+    watch = validate_watch(yaml.safe_load((DATA / "watchlist.yaml").read_text(encoding="utf-8")) or [])
+    for w in watch:
+        w.setdefault("expected_en", translate_expected(str(w.get("expected", ""))))
+    stamp = build_time(payload, watch)
+
+    feeds = {
+        "events.ics": ("PGC – IT/ITSM/AI Events", events),
+        "events-itsm.ics": ("PGC – ITSM/ESM Events", [e for e in events if e["relevance"] == "core"]),
+        "events-dach.ics": ("PGC – IT-Events DACH", [e for e in events if e["region"] == "DACH"]),
+    }
+    for fname, (name, evs) in feeds.items():
+        (DOCS / fname).write_text(to_ics(evs, name, stamp), encoding="utf-8", newline="")
+        print(f"{fname}: {len(evs)} Events")
+
     (DOCS / "events.json").write_text(
         json.dumps({"generated": stamp.isoformat(), "events": payload}, ensure_ascii=False, indent=1),
         encoding="utf-8")
 
     write_markdown(events)
-    watch = validate_watch(yaml.safe_load((DATA / "watchlist.yaml").read_text(encoding="utf-8")) or [])
-    for w in watch:
-        w.setdefault("expected_en", translate_expected(str(w.get("expected", ""))))
     (DOCS / "watchlist.json").write_text(json.dumps(watch, ensure_ascii=False, indent=1), encoding="utf-8")
     write_xlsx(events, watch, DOCS / "events.xlsx", stamp)
     print(f"events.json: {len(payload)} | watchlist.json: {len(watch)}")
