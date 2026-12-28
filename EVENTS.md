@@ -261,12 +261,14 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 | 12.01.2027 | [Fachforum Service Desk Knowledge Management](https://www.itsmf.de/veranstaltung/fachforum-service-desk-knowledge-management/) |  | ITSM |
 | 19.01.2027 | [digitalswitzerland in Davos 2027](https://www.digitalswitzerland.com/events/) | Davos, CH | verwandt |
 | 20.01.2027 | [ADV HealthTech Leaders Konferenz 2027](https://www.adv.at/events/healthtech-leaders-konferenz-2027/) | Wien, AT | verwandt |
+| 20.01.–21.01.2027 | [Univention Summit 2027](https://dev.events/conferences/univention-summit-2027-ppaboqel) | Bremen | verwandt |
 | 20.01.2027 | [Women in ITSM CoP – New Year, New You: Your Next Chapter](https://www.itsmf.co.uk/event/community-event-women-in-itsm-jan27/) | Online Delivery | ITSM |
 | 21.01.2027 | [EmTech Invest](https://dev.events/conferences/em-tech-invest-98zj0-th) | Davos | verwandt |
 | 25.01.2027 | [50. Meet Swiss Infosec!](https://www.itreseller.ch/veranstaltungen) | Zürich-Flughafen, CH | verwandt |
 | 26.01.2027 | [IT-Security Cyber Lounge: Inside Ransomware: Angriff, Erpressung, Verhandlung](https://lsz.at/webinar/it-security-cyber-lounge-inside-ransomware-angriff-erpressung-verhandlung) | Online | verwandt |
 | 26.01.2027 | [Introduction to ITSM – Part 1](https://www.itsmf.co.uk/event/introduction-to-itsm-part1-jan27/) | Online Delivery | ITSM |
 | 27.01.–28.01.2027 | [CONNECTED'27](https://connectedconference.de/) | München (Microsoft), DE | verwandt |
+| 28.01.2027 | [HUMAN / MACHINE 2027](https://dev.events/conferences/human-machine-2027-dnf1sfes) | Munich | verwandt |
 | 28.01.2027 | [Patientenkommunikation 2030: Wenn aus Kontakt Begleitung wird](https://lsz.at/webinar/patientenkommunikation-2030-wenn-aus-kontakt-begleitung-wird) | Online | verwandt |
 
 ### Februar 2027
@@ -279,6 +281,7 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 | 03.02.–05.02.2027 | [Atlassian Team for Builders: Berlin](https://www.atlassian.com/company/events) | Berlin, DE | ITSM |
 | 04.02.2027 | [KI-Governance für den Mittelstand (IHK Koblenz)](https://www.veranstaltung.koblenz.ihk.de/b?p=ki-governance2027) | Koblenz, DE | verwandt |
 | 04.02.2027 | [Swiss Digital Conference 2027](https://swissdigitalcenter.ch/de/swiss-digital-conference/) | Siders (Swiss Digital Center), CH | verwandt |
+| 08.02.2027 | [LSZ Digital Executives Circle Innsbruck](https://lsz.at/event/digital-executives-circle) | Stadtforum, 6020 Innsbruck, AT | verwandt |
 | 10.02.–11.02.2027 | [ContainerDays London 2027](https://www.containerdays.io/containerdays-london-2027/?utm_medium=organic&utm_source=microformat) | London, UK | verwandt |
 | 11.02.2027 | [ADV CyberXchange Konferenz](https://www.adv.at/events/cyberxchange-konferenz-2026/) | Wien (Deloitte), AT | verwandt |
 | 12.02.2027 | [CERN PGDay 2027](https://dev.events/conferences/cern-pg-day-2027-ro5qdxqj) | Geneva | verwandt |
@@ -294,6 +297,7 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 | 24.02.2027 | [Future CISO Connections Düsseldorf](https://lsz.at/konferenz/ciso-duesseldorf) | Am Hülserhof 57, 40472 Düsseldorf-Stadtbezirk 6, DE | verwandt |
 | 24.02.–25.02.2027 | [GenAI Zürich 2027](https://www.genaizurich.ch/) | Zürich (Volkshaus), CH | verwandt |
 | 25.02.2027 | [BSides Tirol 2027](https://www.bsides.tirol/) | Innsbruck, AT | verwandt |
+| 25.02.2027 | [Lunch & Learn – AI in Focus: Fix the Foundations](https://www.itsmf.co.uk/event/online-ai-in-focus-lunch-and-learn-feb27/) | Online Delivery | ITSM |
 | 27.02.2027 | [Hamburg Python Pizza](https://dev.events/conferences/hamburg-python-pizza-obwqd-hi) | Hamburg | verwandt |
 
 ### März 2027
@@ -337,6 +341,7 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 | 07.04.2027 | [Cybercrime Forum Stuttgart](https://lsz.at/cybercrime-stuttgart) | Theodor-Heuss-Straße 2, 70174 Stuttgart, DE | verwandt |
 | 07.04.–08.04.2027 | [OpenSearchCon Europe](https://dev.events/conferences/open-search-con-europe-d1b6ivoy) | Berlin | verwandt |
 | 08.04.–09.04.2027 | [ADV Data & AI Excellence Konferenz 2027](https://www.adv.at/events/data-ai-excellence-konferenz-2027/) | Wien (Park Hyatt), AT | verwandt |
+| 08.04.2027 | [Swiss Testing Day 2027](https://dev.events/conferences/swiss-testing-day-2027-7c9enjsw) | Zurich | verwandt |
 | 12.04.–16.04.2027 | [Agentic Web Summit](https://dev.events/conferences/agentic-web-summit-sekftjdj) | Munich | verwandt |
 | 13.04.–15.04.2027 | [DMEA 2027 – Connecting Digital Health](https://www.dmea.de/) | München (Messe München), DE | verwandt |
 | 13.04.–14.04.2027 | [PGConf.DE 2027](https://dev.events/conferences/pg-conf-de-2027-r-dkadim) | Essen | verwandt |
@@ -350,6 +355,7 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 | 20.04.–21.04.2027 | [KI-X Compliance & Governance 2027](https://compliance.ki-x.berlin/) | Berlin (Quadriga Campus), DE | verwandt |
 | 21.04.–23.04.2027 | [ColorCloud Hamburg 2027](https://dev.events/conferences/color-cloud-hamburg-2027-dy3f3iu5) | Hamburg, DE | verwandt |
 | 21.04.–22.04.2027 | [Cybersecurity Summit Hamburg 2027](https://startupcity.hamburg/) | Hamburg, DE | verwandt |
+| 21.04.–22.04.2027 | [GISEC Italy](https://www.gitexitaly.com/gisec-italy) |  | verwandt |
 | 21.04.–22.04.2027 | [GITEX AI MEDITERRANEAN ITALY/ROME 2027](https://dev.events/conferences/gitex-ai-mediterranean-italy-rome-2027-rcgivosk) | Rome | ITSM |
 | 26.04.–29.04.2027 | [transport logistic 2027](https://transportlogistic.de/) | München (Messe), DE | Rand |
 | 27.04.–28.04.2027 | [CBA – Congress on Business Applications 2027](https://www.messen.de/de/1518/branche/it-loesungen) | Aachen, DE | verwandt |
@@ -371,9 +377,11 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 | 11.05.2027 | [USU International Partner Summit 2027](https://partnersummit.usu.com/) | Rust (Europa-Park, Confertainment Center), DE | ITSM |
 | 12.05.2027 | [Deutscher Innovationsgipfel 2027](https://www.experte.de/events/digitalisierung) | München, DE | verwandt |
 | 12.05.–13.05.2027 | [FUTURE OF WORK – der HR-Kongress](https://lsz.at/kongress/future-of-work-schladming) | Europaplatz 800, 8970 Schladming, AT | verwandt |
+| 12.05.–13.05.2027 | [German Testing Day 2027](https://dev.events/conferences/german-testing-day-2027-t09goefx) | Frankfurt am Main | verwandt |
 | 12.05.2027 | [Rise of AI Conference 2027 (TBC)](https://riseof.ai/) | Berlin (Logenhaus), DE | verwandt |
 | 12.05.–13.05.2027 | [USU World 2027](https://partnersummit.usu.com/) | Rust (Europa-Park), DE | ITSM |
 | 13.05.–14.05.2027 | [VI3NNA Congress 2027](https://dev.events/EU/AT/Vienna/ai) | Wien (MuseumsQuartier), AT | verwandt |
+| 15.05.2027 | [DDX Munich 2027](https://dev.events/conferences/ddx-munich-2027-rlx4vt2c) | Munich | verwandt |
 | 19.05.–20.05.2027 | [Service Desk & IT Support Show (SITS) 2027](https://www.servicedeskshow.com/) | London (ExCeL), UK | ITSM |
 | 19.05.–20.05.2027 | [Tech Show Frankfurt 2027 (Cloud Expo Europe, Big Data & AI World, Data Centre World)](https://www.techshowfrankfurt.de/) | Frankfurt (Messe, Halle 3), DE | verwandt |
 | 21.05.2027 | [Data Conference Switzerland 2027](https://dev.events/conferences/data-conference-switzerland-2027-lrou589x) | Zurich | verwandt |
@@ -391,7 +399,9 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 |---|---|---|---|
 | 01.06.2027 | [Shopware Community Day](https://dev.events/conferences/shopware-community-day-yoe1dhix) | Cologne | verwandt |
 | 01.06.–02.06.2027 | [betterCode() Agentic AI Summit 2027](https://dev.events/conferences/better-code-agentic-ai-summit-2027-mu07dpgc) | München, DE | verwandt |
+| 02.06.2027 | [AgenticCon Berlin 2027](https://dev.events/conferences/agentic-con-berlin-2027-ihrydwq8) | Berlin | verwandt |
 | 03.06.–06.06.2027 | [CIOmove 2027](https://www.ciomove.com/) | Stockholm, SE | verwandt |
+| 07.06.–10.06.2027 | [SERVIEW27 #1 Conference & Expo for Service Management in the Age of AI](https://en.serview-summit.com/) | Seeheim-Jugenheim, DE | ITSM |
 | 07.06.2027 | [SERVIEW27 Pre-Conference](https://www.serview-summit.com/) | Seeheim-Jugenheim (Lufthansa Hotel & Campus), DE | ITSM |
 | 08.06.–09.06.2027 | [21st Silicon Saxony Days](https://dev.events/conferences/21st-silicon-saxony-days-f7ujmf8x) | Dresden | verwandt |
 | 08.06.–10.06.2027 | [Infosecurity Europe 2027](https://www.infosecurityeurope.com/) | London (ExCeL), UK | verwandt |
@@ -418,6 +428,7 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 | 22.06.–23.06.2027 | [Serviceware Forum 2027](https://www.rmcc.de/en/veranstaltungen/serviceware-forum) | Wiesbaden (RMCC), DE | ITSM |
 | 23.06.–24.06.2027 | [13. digital excellence conference](https://www.experte.de/events/digitalisierung) | Frankfurt am Main, DE | verwandt |
 | 23.06.–24.06.2027 | [KIXCONF 2027](https://www.kixconf.com/) | Chemnitz (Fabrik), DE | ITSM |
+| 23.06.–24.06.2027 | [TechRiders Summit 2027](https://dev.events/conferences/tech-riders-summit-2027-ngyyz1ns) | Cologne | verwandt |
 | 27.06.–30.06.2027 | [Swiss IT Leadership Forum 2027](https://www.swiss-it-leadership-forum.ch/en/program) | Davos (Schatzalp), CH | verwandt |
 | 28.06.–01.07.2027 | [DWX 2027](https://dev.events/conferences/dwx-2027-5ctsqi-c) | Mannheim | verwandt |
 | 28.06.–30.06.2027 | [Infinite AI Conference 2027](https://dev.events/conferences/infinite-ai-conference-2027-dpgi90-9) | Mannheim | verwandt |
@@ -435,6 +446,7 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 
 | Datum | Veranstaltung | Ort | Relevanz |
 |---|---|---|---|
+| 26.08.–29.08.2027 | [SoCraTes Germany 2027](https://dev.events/conferences/so-cra-tes-germany-2027-by2dbgr1) | Soltau | verwandt |
 | 31.08.2027 | [Swiss Digital Leadership Forum 2027](https://www.digitalleadershipforum.ch/) | Olten (FHNW Campus), CH | verwandt |
 
 ### September 2027
@@ -442,6 +454,8 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 | Datum | Veranstaltung | Ort | Relevanz |
 |---|---|---|---|
 | 01.09.2027 | [Confare CIOSUMMIT Zürich 2027 (TBC)](https://confare.at/confare-ciosummit-zuerich-2/) | Zürich (Marriott), CH | verwandt |
+| 03.09.–04.09.2027 | [QS Barcamp 2027](https://dev.events/conferences/qs-barcamp-2027-ey4bfuds) | Hamburg | verwandt |
+| 09.09.2027 | [Agentic Life Sciences Day 2027](https://dev.events/conferences/agentic-life-sciences-day-2027-w08ozche) | Basel | verwandt |
 | 09.09.2027 | [Digital Public Summit Austria 2027](https://lsz.at/konferenz/digital-public-summit-austria) | Wien (Haus der Ingenieure), AT | verwandt |
 | 15.09.2027 | [Cyber Crime Forum Graz 2027](https://lsz.at/forum/cyber-crime-graz) | Graz, AT | verwandt |
 | 15.09.–17.09.2027 | [MCTTP Munich Cyber Tactics, Techniques & Procedures 2027](https://dev.events/conferences/mcttp-munich-cyber-tactics-techniques-and-procedures-2027-hgwxrias) | Munich | verwandt |
@@ -462,6 +476,7 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 
 | Datum | Veranstaltung | Ort | Relevanz |
 |---|---|---|---|
+| 01.10.2027 | [t3 CTO Summit Berlin 2027 · Beyond the Hype](https://dev.events/conferences/t3-cto-summit-berlin-2027-beyond-the-hype-5ptbovsj) | Berlin | verwandt |
 | 05.10.–07.10.2027 | [Smart Country Convention (SCCON) 2027 (TBC)](https://www.smart-country-convention.de/) | Berlin (Messe Berlin), DE | verwandt |
 | 05.10.–06.10.2027 | [Strategy Summit IT Management 2027 (Herbst)](https://www.project-networks.com/en/events/) | Berlin, DE | verwandt |
 | 05.10.–07.10.2027 | [it-sa Expo&Congress 2027](https://www.itsa365.de/) | Nürnberg (Messezentrum), DE | verwandt |
@@ -473,6 +488,7 @@ Legende Relevanz: **ITSM** = Kernthema, verwandt = KI/Cloud/Security/Digital, Ra
 | 25.10.–26.10.2027 | [CV Summit 2027](https://www.cvsummit.ch/event-info/) | Zürich (Kongresshaus), CH | verwandt |
 | 26.10.2027 | [Swiss Cyber Storm 2027](https://www.swisscyberstorm.com/) | Bern (Kursaal), CH | verwandt |
 | 27.10.–29.10.2027 | [ISACA Europe Conference 2027 (TBC)](https://www.escudodigital.com/en/cybersecurity/isaca-european-conference-2026-part-ii-governing-ai-and-assessing-cybersecurity-effectiveness.html) | Barcelona, ES | verwandt |
+| 27.10.2027 | [TechSummit 2027 in Berlin](https://dev.events/conferences/tech-summit-2027-in-berlin-hiv0jb-x) | Berlin | verwandt |
 | 28.10.2027 | [Service Management Forum Schweiz (SMFS) 2027](https://www.smfs.ch/) | Zürich, CH | ITSM |
 
 ### November 2027
