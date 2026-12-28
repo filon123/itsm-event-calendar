@@ -1,90 +1,46 @@
-# Crawl-Report 2026-12-11
+# Crawl-Report 2026-12-28
 
-**Neu:** 63 | **Änderungen/Prüfhinweise:** 10 | **Fehlgeschlagene Quellen:** 0
+**Neu:** 16 | **Änderungen/Prüfhinweise:** 13 | **Fehlgeschlagene Quellen:** 0
 
 ## Neue Events (bitte prüfen)
-- 2027-01-06 | Fachforum KI im ITSM |  | https://www.itsmf.de/veranstaltung/fachforum-ki-im-itsm/
-- 2027-01-11 | Fachforum Multi Provider Management |  | https://www.itsmf.de/veranstaltung/fachforum-multi-provider-management/
-- 2027-01-12 | Fachforum Service Desk Knowledge Management |  | https://www.itsmf.de/veranstaltung/fachforum-service-desk-knowledge-management/
-- 2027-01-20 | Women in ITSM CoP – New Year, New You: Your Next Chapter | Online Delivery | https://www.itsmf.co.uk/event/community-event-women-in-itsm-jan27/
-- 2027-01-26 | Introduction to ITSM – Part 1 | Online Delivery | https://www.itsmf.co.uk/event/introduction-to-itsm-part1-jan27/
-- 2027-03-04 | Women in ITSM Community Event | Ascot, United Kingdom | https://www.itsmf.co.uk/event/community-event-women-in-itsm-mar27/
-- 2027-03-24 | Digital Transformation Business Simulation | York, United Kingdom | https://www.itsmf.co.uk/event/business-simulation-mar27/
-- 2027-04-21 | GITEX AI MEDITERRANEAN ITALY/ROME 2027 | Rome | https://dev.events/conferences/gitex-ai-mediterranean-italy-rome-2027-rcgivosk
-- 2027-02-19 | Autoresearch Berlin Conference | Berlin | https://dev.events/conferences/autoresearch-berlin-conference-5zufbae0
-- 2027-04-07 | OpenSearchCon Europe | Berlin | https://dev.events/conferences/open-search-con-europe-d1b6ivoy
-- 2027-05-25 | Applied AI Conference 2027 | Berlin | https://dev.events/conferences/applied-ai-conference-2027-zakhs5zi
-- 2027-06-01 | Shopware Community Day | Cologne | https://dev.events/conferences/shopware-community-day-yoe1dhix
-- 2027-06-13 | Berlin Buzzwords 2027 | Berlin | https://dev.events/conferences/berlin-buzzwords-2027-r2w4xwv
-- 2027-06-14 | HeyAI 2027 | Berlin | https://dev.events/conferences/hey-ai-2027-y87xg4ga
-- 2027-06-28 | Infinite AI Conference 2027 | Mannheim | https://dev.events/conferences/infinite-ai-conference-2027-dpgi90-9
-- 2027-06-28 | DWX 2027 | Mannheim | https://dev.events/conferences/dwx-2027-5ctsqi-c
-- 2027-09-29 | nextapp Berlin 2027 | Berlin | https://dev.events/conferences/nextapp-berlin-2027-i-gk6uac
-- 2027-11-09 | CACES Europe 2027 | Munich | https://dev.events/conferences/caces-europe-2027-jecfqjiv
-- 2026-12-17 | Dev Fest Essen | Essen | https://dev.events/conferences/dev-fest-essen-tzaicmxa
-- 2027-02-27 | Hamburg Python Pizza | Hamburg | https://dev.events/conferences/hamburg-python-pizza-obwqd-hi
-- 2027-03-12 | Drupalcamp Munich 2027 | Munich | https://dev.events/conferences/drupalcamp-munich-2027-p6qplp0
-- 2027-04-06 | Adaptive Organizations meet Architecture 2027 | Berlin | https://dev.events/conferences/adaptive-organizations-meet-architecture-2026-bqyhbrhh
-- 2027-05-31 | Cloudland 2027 | Soltau | https://dev.events/conferences/cloudland-2027-vsqxfvp
-- 2028-04-24 | KubeCon + CloudNativeCon Europe 2028 | Berlin | https://dev.events/conferences/kube-con-cloud-native-con-europe-2028-eunzpe82
-- 2027-05-21 | OffensiveCon27 | Berlin | https://dev.events/conferences/offensive-con27-4-mgsr5
-- 2027-05-31 | Unhacked 360 Germany: FutureSec Summit | Berlin | https://dev.events/conferences/unhacked-360-germany-future-sec-summit-kyrcye5q
-- 2027-09-15 | MCTTP Munich Cyber Tactics, Techniques & Procedures 2027 | Munich | https://dev.events/conferences/mcttp-munich-cyber-tactics-techniques-and-procedures-2027-hgwxrias
-- 2027-04-13 | PGConf.DE 2027 | Essen | https://dev.events/conferences/pg-conf-de-2027-r-dkadim
-- 2027-11-15 | MLCon Berlin 2027 | Berlin | https://dev.events/conferences/ml-con-berlin-2027-yu8l3t4j
-- 2027-06-14 | uxcon vienna 2027 | Vienna | https://dev.events/conferences/uxcon-vienna-2027-dnqpcmlu
-- 2027-06-16 | Future Builders 2027 | Vienna | https://dev.events/conferences/future-builders-2027-06sj8tce
-- 2027-01-21 | EmTech Invest | Davos | https://dev.events/conferences/em-tech-invest-98zj0-th
-- 2027-02-12 | CERN PGDay 2027 | Geneva | https://dev.events/conferences/cern-pg-day-2027-ro5qdxqj
-- 2027-02-17 | AI Days 2027 | Geneva | https://dev.events/conferences/ai-days-2027-vbok1rqn
-- 2027-03-05 | Winterkongress 2027 | Zurich | https://dev.events/conferences/winterkongress-2027-i9xoiizs
-- 2027-05-21 | Data Conference Switzerland 2027 | Zurich | https://dev.events/conferences/data-conference-switzerland-2027-lrou589x
-- 2027-11-17 | Agentic Engineering Days Zurich 2027 | Zurich | https://dev.events/conferences/agentic-engineering-days-zurich-2027-agfwal6c
-- 2027-01-08 | Deployer User Group 2027-01 | Online | https://www.meetup.com/servicenow-deployer-user-group/events/317700428/
-- 2026-12-14 | Community Insights Live | powered by F24 | Online | https://lsz.at/webinar/community-insights-live-powered-f24
-- 2027-01-26 | IT-Security Cyber Lounge: Inside Ransomware: Angriff, Erpressung, Verhandlung | Online | https://lsz.at/webinar/it-security-cyber-lounge-inside-ransomware-angriff-erpressung-verhandlung
-- 2027-01-28 | Patientenkommunikation 2030: Wenn aus Kontakt Begleitung wird | Online | https://lsz.at/webinar/patientenkommunikation-2030-wenn-aus-kontakt-begleitung-wird
-- 2027-02-24 | Future CISO Connections Düsseldorf | Am Hülserhof 57, 40472 Düsseldorf-Stadtbezirk 6, DE | https://lsz.at/konferenz/ciso-duesseldorf
-- 2027-03-10 | Production & IT | Europaplatz 2, 4020 Linz, AT | https://lsz.at/konferenz/production-it-linz
-- 2027-03-10 | LSZ Gesundheitskongress | Am Goldberg 2, 3500 Krems/Wachau, AT | https://lsz.at/kongress/gesundheitskongress
-- 2027-03-11 | Cyber Crime Forum Wien | Eiswerkstraße 20, 1220 Wien, AT | https://lsz.at/forum/cyber-crime-wien
-- 2027-04-07 | Cybercrime Forum Stuttgart | Theodor-Heuss-Straße 2, 70174 Stuttgart, DE | https://lsz.at/cybercrime-stuttgart
-- 2027-04-15 | Data Business Forum | Robert-Stolz-Platz 1, 1010 Wien, AT | https://lsz.at/forum/data-business-forum-wien
-- 2027-05-12 | FUTURE OF WORK – der HR-Kongress | Europaplatz 800, 8970 Schladming, AT | https://lsz.at/kongress/future-of-work-schladming
-- 2027-05-25 | Future CHRO Connections Leipzig | DE | https://lsz.at/konferenz/chro-leipzig
-- 2027-09-21 | FUTURE OF WORK WEST | Tauern Spa Platz 1, 5710 Kaprun, Österreich, AT | https://lsz.at/kongress/future-of-work-west
-- 2027-10-13 | Data & AI Workbench München | Arnulfstrasse 2, 80335 München, Germany, DE | https://lsz.at/konferenz/data-ai-workbench-muenchen
-- 2027-11-10 | Future CISO Connections Frankfurt | Frankfurt am Main, Deutschland, DE | https://lsz.at/konferenz/ciso-frankfurt
-- 2027-11-16 | Production & IT Rankweil | Römergrund 1 , 6830 Rankweil , AT | https://lsz.at/konferenz/production-it-rankweil
-- 2027-11-17 | Talents for IT-Future Wien | Wehlistraße 66, 1200 Wien, AT | https://lsz.at/karriere-event/talents-for-it-future-wien
-- 2027-11-18 | AI-Challenge Accepted! Summit | Europaplatz 2, 4020 Linz, AT | https://lsz.at/summit/ai-challenge-accepted
-- 2028-01-01 | TEST Event | DE | https://lsz.at/Test
-- 2027-04-12 | Agentic Web Summit | Munich | https://dev.events/conferences/agentic-web-summit-sekftjdj
-- 2027-06-08 | 21st Silicon Saxony Days | Dresden | https://dev.events/conferences/21st-silicon-saxony-days-f7ujmf8x
-- 2027-09-15 | TACON 2027 | Leipzig | https://dev.events/conferences/tacon-2027-6muxbk-m
-- 2027-09-20 | WorWCNAM-2027 | Berlin | https://dev.events/conferences/wor-wcnam-2027-8sc8fndn
-- 2027-10-13 | CIO des Jahres | US | https://event.foundryco.com/cio-des-jahres/
-- 2027-02-10 | ContainerDays London 2027 | London, UK | https://www.containerdays.io/containerdays-london-2027/?utm_medium=organic&utm_source=microformat
-- 2027-09-30 | Software Asset Management Strategies (SAMS 2027) | Amsterdam, NL | https://www.clocate.com/software-asset-management-strategies-sams/19386/
+- 2027-02-25 | Lunch & Learn – AI in Focus: Fix the Foundations | Online Delivery | https://www.itsmf.co.uk/event/online-ai-in-focus-lunch-and-learn-feb27/
+- 2027-06-07 | SERVIEW27 #1 Conference & Expo for Service Management in the Age of AI | Seeheim-Jugenheim, DE | https://en.serview-summit.com/
+- 2027-05-15 | DDX Munich 2027 | Munich | https://dev.events/conferences/ddx-munich-2027-rlx4vt2c
+- 2027-06-02 | AgenticCon Berlin 2027 | Berlin | https://dev.events/conferences/agentic-con-berlin-2027-ihrydwq8
+- 2027-01-20 | Univention Summit 2027 | Bremen | https://dev.events/conferences/univention-summit-2027-ppaboqel
+- 2027-01-28 | HUMAN / MACHINE 2027 | Munich | https://dev.events/conferences/human-machine-2027-dnf1sfes
+- 2027-04-08 | Swiss Testing Day 2027 | Zurich | https://dev.events/conferences/swiss-testing-day-2027-7c9enjsw
+- 2027-09-09 | Agentic Life Sciences Day 2027 | Basel | https://dev.events/conferences/agentic-life-sciences-day-2027-w08ozche
+- 2027-02-08 | LSZ Digital Executives Circle Innsbruck | Stadtforum, 6020 Innsbruck, AT | https://lsz.at/event/digital-executives-circle
+- 2027-05-12 | German Testing Day 2027 | Frankfurt am Main | https://dev.events/conferences/german-testing-day-2027-t09goefx
+- 2027-06-23 | TechRiders Summit 2027 | Cologne | https://dev.events/conferences/tech-riders-summit-2027-ngyyz1ns
+- 2027-08-26 | SoCraTes Germany 2027 | Soltau | https://dev.events/conferences/so-cra-tes-germany-2027-by2dbgr1
+- 2027-09-03 | QS Barcamp 2027 | Hamburg | https://dev.events/conferences/qs-barcamp-2027-ey4bfuds
+- 2027-10-01 | t3 CTO Summit Berlin 2027 · Beyond the Hype | Berlin | https://dev.events/conferences/t3-cto-summit-berlin-2027-beyond-the-hype-5ptbovsj
+- 2027-10-27 | TechSummit 2027 in Berlin | Berlin | https://dev.events/conferences/tech-summit-2027-in-berlin-hiv0jb-x
+- 2027-04-21 | GISEC Italy |  | https://www.gitexitaly.com/gisec-italy
 
 ## Geänderte Termine
 - PRÜFEN (nicht automatisch geändert, bestätigtes Event): Introduction to ITSM – Part 1 – Quelle itSMF UK meldet 2027-01-27–2027-01-27
+- PRÜFEN (nicht automatisch geändert, bestätigtes Event): Data Conference Switzerland 2027 – Quelle dev.events CH IT meldet 2027-01-28–2027-01-31
+- PRÜFEN (nicht automatisch geändert, bestätigtes Event): Patientenkommunikation 2030: Wenn aus Kontakt Begleitung wird – Quelle LSZ Events (AT) meldet 2027-01-21–2027-01-21
+- PRÜFEN (nicht automatisch geändert, bestätigtes Event): LSZ Digital Executives Circle Innsbruck – Quelle LSZ Events (AT) meldet 2027-02-09–2027-02-09
+- PRÜFEN (nicht automatisch geändert, bestätigtes Event): LSZ Digital Executives Circle Innsbruck – Quelle LSZ Events (AT) meldet 2027-02-10–2027-02-10
 - PRÜFEN (nicht automatisch geändert, bestätigtes Event): Production & IT – Quelle LSZ Events (AT) meldet 2027-05-19–2027-05-19
-- PRÜFEN (nicht automatisch geändert, bestätigtes Event): Future CIO Connections Wien 2027 – Quelle LSZ Events (AT) meldet 2027-05-25–2027-05-25
-- PRÜFEN (nicht automatisch geändert, bestätigtes Event): Future CIO Connections Wien 2027 – Quelle LSZ Events (AT) meldet 2027-05-25–2027-05-25
 - PRÜFEN (nicht automatisch geändert, bestätigtes Event): Cyber Crime Forum Wien – Quelle LSZ Events (AT) meldet 2027-06-02–2027-06-02
 - PRÜFEN (nicht automatisch geändert, bestätigtes Event): Future CIO Connections Wien 2027 – Quelle LSZ Events (AT) meldet 2027-07-13–2027-07-13
 - PRÜFEN (nicht automatisch geändert, bestätigtes Event): Future CIO Connections Wien 2027 – Quelle LSZ Events (AT) meldet 2027-07-13–2027-07-13
 - PRÜFEN (nicht automatisch geändert, bestätigtes Event): Future CIO Connections Wien 2027 – Quelle LSZ Events (AT) meldet 2027-07-13–2027-07-13
 - PRÜFEN (nicht automatisch geändert, bestätigtes Event): Cyber Crime Forum Graz 2027 – Quelle LSZ Events (AT) meldet 2027-11-24–2027-11-24
 - PRÜFEN (nicht automatisch geändert, bestätigtes Event): Cyber Crime Forum Wien – Quelle LSZ Events (AT) meldet 2027-11-30–2027-11-30
+- PRÜFEN (nicht automatisch geändert, bestätigtes Event): Data Conference Switzerland 2027 – Quelle dev.events CH meldet 2027-01-28–2027-01-31
 
 <details><summary>Protokoll</summary>
 
 ```
-Crawl 2026-12-11 | 136 Quellen | KI-Extraktion: aus
+Crawl 2026-12-28 | 136 Quellen | KI-Extraktion: aus
 - itSMF Deutschland
-  4 Kandidaten
+  3 Kandidaten
 - itSMF Schweiz
   0 Kandidaten
 - itSMF UK
@@ -94,7 +50,7 @@ Crawl 2026-12-11 | 136 Quellen | KI-Extraktion: aus
 - AFSMI
   HTTP 404: https://www.afsmi.de/veranstaltungen/
 - SERVIEW
-  0 Kandidaten
+  1 Kandidaten
 - Service Space
   0 Kandidaten
 - SECTOR NORD ITSM-Summit
@@ -162,17 +118,17 @@ Crawl 2026-12-11 | 136 Quellen | KI-Extraktion: aus
 - dev.events DE IT
   31 Kandidaten
 - dev.events DE Cloud
-  11 Kandidaten
+  13 Kandidaten
 - dev.events DE Security
-  12 Kandidaten
+  14 Kandidaten
 - dev.events DE DevOps
-  9 Kandidaten
+  10 Kandidaten
 - dev.events DE Data
-  29 Kandidaten
+  31 Kandidaten
 - dev.events AT IT
   12 Kandidaten
 - dev.events CH IT
-  23 Kandidaten
+  26 Kandidaten
 - Meetup ServiceNow DE
   12 Kandidaten
 - Meetup ITSM DE
@@ -208,7 +164,7 @@ Crawl 2026-12-11 | 136 Quellen | KI-Extraktion: aus
 - itSMF Austria
   0 Kandidaten
 - LSZ Events (AT)
-  51 Kandidaten
+  53 Kandidaten
 - Confare (AT/CH/DE)
   0 Kandidaten
 - dev.events AT
@@ -222,7 +178,7 @@ Crawl 2026-12-11 | 136 Quellen | KI-Extraktion: aus
 - Swiss Cyber Storm
   1 Kandidaten
 - dev.events CH
-  23 Kandidaten
+  26 Kandidaten
 - SERVIEW IT-Messe-Kalender
   0 Kandidaten
 - CIOmove
@@ -248,7 +204,7 @@ Crawl 2026-12-11 | 136 Quellen | KI-Extraktion: aus
 - dev.events DE S.3
   31 Kandidaten
 - dev.events DE S.4
-  13 Kandidaten
+  27 Kandidaten
 - dev.events DE S.5
   1 Kandidaten
 - dev.events AT S.2
@@ -262,7 +218,7 @@ Crawl 2026-12-11 | 136 Quellen | KI-Extraktion: aus
 - Watchlist: ServiceNow World Forum DACH 2027
   HTTP 403: https://www.servicenow.com/events/world-forum.html
 - Watchlist: GITEX Europe 2027
-  0 Kandidaten
+  6 Kandidaten
 - Watchlist: Digital X 2027
   0 Kandidaten
 - Watchlist: Swiss IT Forums 2027

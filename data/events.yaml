@@ -3108,6 +3108,21 @@
   source: Recherche AT/CH 09.11.2026 (adv.at)
   description_en: Digitalisation in healthcare.
   description_de: Digitalisierung im Gesundheitswesen.
+- id: univention-summit-2027-2027
+  title: Univention Summit 2027
+  start: 2027-01-20
+  end: 2027-01-21
+  location: Bremen
+  country: null
+  region: Online
+  url: https://dev.events/conferences/univention-summit-2027-ppaboqel
+  categories:
+  - Digital Transformation
+  relevance: related
+  status: confirmed
+  source: crawler:dev.events DE IT (json-ld, 2026-12-28)
+  description_en: IT conference in Bremen, Germany
+  description_de: ''
 - id: women-in-itsm-cop-new-year-new-you-your-next-chapter-2027
   title: 'Women in ITSM CoP – New Year, New You: Your Next Chapter'
   start: 2027-01-20
@@ -3204,6 +3219,21 @@
   source: Recherche 08.11.2026 (connectedconference.de)
   description_en: Microsoft-ecosystem conference on AI agents in operation – architecture and governance.
   description_de: Konferenz im Microsoft-Umfeld zu KI-Agenten im Betrieb – Architektur und Governance.
+- id: human-machine-2027-2027
+  title: HUMAN / MACHINE 2027
+  start: 2027-01-28
+  end: 2027-01-28
+  location: Munich
+  country: null
+  region: Online
+  url: https://dev.events/conferences/human-machine-2027-dnf1sfes
+  categories:
+  - Digital Transformation
+  relevance: related
+  status: confirmed
+  source: crawler:dev.events DE IT (json-ld, 2026-12-28)
+  description_en: IT conference in Munich, Germany
+  description_de: ''
 - id: patientenkommunikation-2030-wenn-aus-kontakt-begleitung-wird-2027
   title: 'Patientenkommunikation 2030: Wenn aus Kontakt Begleitung wird'
   start: 2027-01-28
@@ -3317,6 +3347,22 @@
   source: Recherche AT/CH 09.11.2026 (swissdigitalcenter.ch)
   description_en: Digitalisation conference for SMEs.
   description_de: Digitalisierungskonferenz für KMU.
+- id: lsz-digital-executives-circle-innsbruck-2027
+  title: LSZ Digital Executives Circle Innsbruck
+  start: 2027-02-08
+  end: 2027-02-08
+  location: Stadtforum, 6020 Innsbruck, AT
+  country: AT
+  region: DACH
+  url: https://lsz.at/event/digital-executives-circle
+  categories:
+  - Digital Transformation
+  relevance: related
+  status: confirmed
+  source: crawler:LSZ Events (AT) (json-ld, 2026-12-28)
+  description_en: Der LSZ Digital Executives Circle ist das exklusive Format für CIOs, CDOs, CTOs und weitere Digitalverantwortliche aus der LSZ-Community. In kleinem, vertrauensvollem Rahmen diskutieren
+    wir die drängendsten Fragen der digitalen Zukunft – mit Fokus auf die strategische Positionierung der IT, digitale
+  description_de: ''
 - id: containerdays-london-2027-2027
   title: ContainerDays London 2027
   start: 2027-02-10
@@ -3556,6 +3602,23 @@
   source: Recherche AT/CH 09.11.2026 (bsides.tirol)
   description_en: Community cybersecurity conference (free entry).
   description_de: Community-Cybersecurity-Konferenz (Eintritt frei).
+- id: lunch-learn-ai-in-focus-fix-the-foundations-2027
+  title: 'Lunch & Learn – AI in Focus: Fix the Foundations'
+  start: 2027-02-25
+  end: 2027-02-25
+  location: Online Delivery
+  country: null
+  region: Online
+  url: https://www.itsmf.co.uk/event/online-ai-in-focus-lunch-and-learn-feb27/
+  categories:
+  - ITSM
+  - AI
+  relevance: core
+  status: confirmed
+  source: crawler:itSMF UK (json-ld, 2026-12-28)
+  description_en: AI depends on good foundations. We’ll explore the data quality, CMDB, Service Maps and observability needed to make AI work effectively in ITSM, including common challenges and practical
+    approaches to improving service data.\n
+  description_de: ''
 - id: hamburg-python-pizza-2027
   title: Hamburg Python Pizza
   start: 2027-02-27
@@ -4088,6 +4151,21 @@
   source: Recherche AT/CH 09.11.2026 (adv.at)
   description_en: 'From data governance to AI excellence: data quality, AI strategy and data management (DACH).'
   description_de: 'Von Data Governance zu AI Excellence: Datenqualität, KI-Strategie und Datenmanagement (DACH).'
+- id: swiss-testing-day-2027-2027
+  title: Swiss Testing Day 2027
+  start: 2027-04-08
+  end: 2027-04-08
+  location: Zurich
+  country: null
+  region: Online
+  url: https://dev.events/conferences/swiss-testing-day-2027-7c9enjsw
+  categories:
+  - Digital Transformation
+  relevance: related
+  status: confirmed
+  source: crawler:dev.events CH IT (json-ld, 2026-12-28)
+  description_en: IT conference in Zurich, Switzerland
+  description_de: ''
 - id: agentic-web-summit-2027
   title: Agentic Web Summit
   start: 2027-04-12
@@ -4294,6 +4372,22 @@
   source: Websuche 04.11.2026
   description_en: German cybersecurity conference on cyber risk and governance.
   description_de: Deutsche Cybersecurity-Konferenz zu Cyber-Risiken und Governance.
+- id: gisec-italy-2027
+  title: GISEC Italy
+  start: 2027-04-21
+  end: 2027-04-22
+  location: ''
+  country: null
+  region: Online
+  url: https://www.gitexitaly.com/gisec-italy
+  categories:
+  - AI
+  - Security
+  relevance: related
+  status: confirmed
+  source: 'crawler:Watchlist: GITEX Europe 2027 (json-ld, 2026-12-28)'
+  description_en: Cybersecurity platform of GITEX AI MEDITERRANEAN ITALY.
+  description_de: ''
 - id: gitex-ai-mediterranean-italy-rome-2027-2027
   title: GITEX AI MEDITERRANEAN ITALY/ROME 2027
   start: 2027-04-21
@@ -4551,6 +4645,21 @@
   source: crawler:LSZ Events (AT) (json-ld, 2026-12-11)
   description_en: 'Der führende HR-Kongress Future of Work: 12.–13. Mai 2027 im Congress Schladming. Über 300 HR-Expert:innen, Keynotes & Workshops. Jetzt Ticket sichern!'
   description_de: ''
+- id: german-testing-day-2027-2027
+  title: German Testing Day 2027
+  start: 2027-05-12
+  end: 2027-05-13
+  location: Frankfurt am Main
+  country: null
+  region: Online
+  url: https://dev.events/conferences/german-testing-day-2027-t09goefx
+  categories:
+  - Digital Transformation
+  relevance: related
+  status: confirmed
+  source: crawler:dev.events DE S.2 (json-ld, 2026-12-28)
+  description_en: Testing / QA conference in Frankfurt am Main, Germany
+  description_de: ''
 - id: rise-of-ai-2027
   title: Rise of AI Conference 2027
   start: 2027-05-12
@@ -4599,6 +4708,21 @@
   source: Recherche AT/CH 09.11.2026 (aggregator)
   description_en: Congress on AI, finance and Web3.
   description_de: Kongress zu KI, Finanzen und Web3.
+- id: ddx-munich-2027-2027
+  title: DDX Munich 2027
+  start: 2027-05-15
+  end: 2027-05-15
+  location: Munich
+  country: null
+  region: Online
+  url: https://dev.events/conferences/ddx-munich-2027-rlx4vt2c
+  categories:
+  - AI
+  relevance: related
+  status: confirmed
+  source: crawler:dev.events AI DE (json-ld, 2026-12-28)
+  description_en: Artificial Intelligence (AI) conference in Munich, Germany
+  description_de: ''
 - id: sits-2027
   title: Service Desk & IT Support Show (SITS) 2027
   start: 2027-05-19
@@ -4786,6 +4910,21 @@
   source: Recherche 08.11.2026 (dev.events)
   description_en: heise/iX summit on agentic AI.
   description_de: Summit von heise/iX zu agentischer KI.
+- id: agenticcon-berlin-2027-2027
+  title: AgenticCon Berlin 2027
+  start: 2027-06-02
+  end: 2027-06-02
+  location: Berlin
+  country: null
+  region: Online
+  url: https://dev.events/conferences/agentic-con-berlin-2027-ihrydwq8
+  categories:
+  - AI
+  relevance: related
+  status: confirmed
+  source: crawler:dev.events AI DE (json-ld, 2026-12-28)
+  description_en: Artificial Intelligence (AI) conference in Berlin, Germany
+  description_de: ''
 - id: ciomove-2027
   title: CIOmove 2027
   start: 2027-06-03
@@ -4803,6 +4942,22 @@
   description_en: 14th CIOmove – international network of 500+ CIOs.
   description_de: 14. CIOmove – internationales Netzwerk von über 500 CIOs.
   note: Internationales CIO-Netzwerk (auf Einladung)
+- id: serview27-1-conference-expo-for-service-management-in-the-ag-2027
+  title: 'SERVIEW27 #1 Conference & Expo for Service Management in the Age of AI'
+  start: 2027-06-07
+  end: 2027-06-10
+  location: Seeheim-Jugenheim, DE
+  country: DE
+  region: DACH
+  url: https://en.serview-summit.com/
+  categories:
+  - ITSM
+  - AI
+  relevance: core
+  status: confirmed
+  source: crawler:SERVIEW (json-ld, 2026-12-28)
+  description_en: 'SERVIEW27 in June 2027: Experience the largest trade show and conference for AI, ITSM, ITIL, ESM, ITOM, and ITAM ✓ Renowned exhibitors and speakers'
+  description_de: ''
 - id: serview27-pre-conference
   title: SERVIEW27 Pre-Conference
   start: 2027-06-07
@@ -5221,6 +5376,21 @@
   source: Favoriten-Recherche 09.11.2026 (kixconf.com)
   description_en: KIX user conference on open-source IT service management.
   description_de: KIX-Anwenderkonferenz zu Open-Source-IT-Service-Management.
+- id: techriders-summit-2027-2027
+  title: TechRiders Summit 2027
+  start: 2027-06-23
+  end: 2027-06-24
+  location: Cologne
+  country: null
+  region: Online
+  url: https://dev.events/conferences/tech-riders-summit-2027-ngyyz1ns
+  categories:
+  - Digital Transformation
+  relevance: related
+  status: confirmed
+  source: crawler:dev.events DE S.3 (json-ld, 2026-12-28)
+  description_en: CIO conference in Cologne, Germany
+  description_de: ''
 - id: swiss-it-leadership-forum-2027
   title: Swiss IT Leadership Forum 2027
   start: 2027-06-27
@@ -5333,6 +5503,21 @@
   source: Websuche 04.11.2026
   description_en: Large developer and AI congress.
   description_de: Grosser Entwickler- und KI-Kongress.
+- id: socrates-germany-2027-2027
+  title: SoCraTes Germany 2027
+  start: 2027-08-26
+  end: 2027-08-29
+  location: Soltau
+  country: null
+  region: Online
+  url: https://dev.events/conferences/so-cra-tes-germany-2027-by2dbgr1
+  categories:
+  - Digital Transformation
+  relevance: related
+  status: confirmed
+  source: crawler:dev.events DE S.3 (json-ld, 2026-12-28)
+  description_en: Testing / QA conference in Soltau, Germany
+  description_de: ''
 - id: swiss-digital-leadership-forum-2027
   title: Swiss Digital Leadership Forum 2027
   start: 2027-08-31
@@ -5367,6 +5552,36 @@
   source: Recherche AT/CH 09.11.2026 (confare.at)
   description_en: Swiss CIO summit incl. Swiss CIOAWARD (date per Confare page, please verify).
   description_de: Schweizer CIO-Gipfel inkl. Swiss CIOAWARD (Datum laut Confare, bitte prüfen).
+- id: qs-barcamp-2027-2027
+  title: QS Barcamp 2027
+  start: 2027-09-03
+  end: 2027-09-04
+  location: Hamburg
+  country: null
+  region: Online
+  url: https://dev.events/conferences/qs-barcamp-2027-ey4bfuds
+  categories:
+  - Digital Transformation
+  relevance: related
+  status: confirmed
+  source: crawler:dev.events DE S.4 (json-ld, 2026-12-28)
+  description_en: Testing / QA conference in Hamburg, Germany
+  description_de: ''
+- id: agentic-life-sciences-day-2027-2027
+  title: Agentic Life Sciences Day 2027
+  start: 2027-09-09
+  end: 2027-09-09
+  location: Basel
+  country: null
+  region: Online
+  url: https://dev.events/conferences/agentic-life-sciences-day-2027-w08ozche
+  categories:
+  - Digital Transformation
+  relevance: related
+  status: confirmed
+  source: crawler:dev.events CH IT (json-ld, 2026-12-28)
+  description_en: IT conference in Basel, Switzerland
+  description_de: ''
 - id: lsz-digital-public-summit-2027
   title: Digital Public Summit Austria 2027
   start: 2027-09-09
@@ -5603,6 +5818,21 @@
   description_en: 'Software Asset Management Strategies (SAMS 2027) is a conference that examines management models, implementation strategies, technological tools, legal compliance and software audit practices
     for effective software asset and license management in organisations. Key Topics: SAM and SLM from a managem'
   description_de: ''
+- id: t3-cto-summit-berlin-2027-beyond-the-hype-2027
+  title: t3 CTO Summit Berlin 2027 · Beyond the Hype
+  start: 2027-10-01
+  end: 2027-10-01
+  location: Berlin
+  country: null
+  region: Online
+  url: https://dev.events/conferences/t3-cto-summit-berlin-2027-beyond-the-hype-5ptbovsj
+  categories:
+  - Digital Transformation
+  relevance: related
+  status: confirmed
+  source: crawler:dev.events DE S.4 (json-ld, 2026-12-28)
+  description_en: CTO conference in Berlin, Germany
+  description_de: ''
 - id: smart-country-convention-2027
   title: Smart Country Convention (SCCON) 2027
   start: 2027-10-05
@@ -5780,6 +6010,21 @@
   source: Chatverlauf-Abgleich 09.11.2026 (escudodigital.com (eine Quelle))
   description_en: Next ISACA Europe conference (announced at the 2026 edition; single source).
   description_de: Nächste ISACA-Europe-Konferenz (auf der Ausgabe 2026 angekündigt; nur eine Quelle).
+- id: techsummit-2027-in-berlin-2027
+  title: TechSummit 2027 in Berlin
+  start: 2027-10-27
+  end: 2027-10-27
+  location: Berlin
+  country: null
+  region: Online
+  url: https://dev.events/conferences/tech-summit-2027-in-berlin-hiv0jb-x
+  categories:
+  - Digital Transformation
+  relevance: related
+  status: confirmed
+  source: crawler:dev.events DE S.4 (json-ld, 2026-12-28)
+  description_en: Tech conference in Berlin, Germany
+  description_de: ''
 - id: smfs-2027
   title: Service Management Forum Schweiz (SMFS) 2027
   start: 2027-10-28
